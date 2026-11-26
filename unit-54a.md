@@ -76,11 +76,9 @@ kubectl exec deployment/kubecafe-mysql-backend -- nslookup mysql-0.mysql-headles
 ```bash
 NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
 
-curl -s -X POST http://$NODE_IP:30086/api/pedidos -H "Content-Type: application/json" -d '{"bebida":"Tinto Campesino"}'
-echo ""
-curl -s -X POST http://$NODE_IP:30086/api/pedidos -H "Content-Type: application/json" -d '{"bebida":"Capuccino Vainilla"}'
-echo ""
-curl -s http://$NODE_IP:30086/api/pedidos
+curl -s -X POST http://$NODE_IP:30086/api/pedidos -H "Content-Type: application/json" -d '{"bebida":"Tinto Campesino"}' | jq
+curl -s -X POST http://$NODE_IP:30086/api/pedidos -H "Content-Type: application/json" -d '{"bebida":"Capuccino Vainilla"}' | jq
+curl -s http://$NODE_IP:30086/api/pedidos | jq
 ```
 > 💡 **Respuesta esperada:** JSON con `"status": "ok"`, `"mysql_pod_hostname": "mysql-0"`, `"total_pedidos": 2` y los 2 pedidos guardados en MySQL.
 
@@ -89,7 +87,7 @@ curl -s http://$NODE_IP:30086/api/pedidos
 kubectl delete pod mysql-0
 kubectl rollout status statefulset/mysql --timeout=120s
 kubectl get pod mysql-0 -o wide
-curl -s http://$NODE_IP:30086/api/pedidos
+curl -s http://$NODE_IP:30086/api/pedidos | jq
 ```
 > 💡 **Respuesta esperada:** renace exactamente como **`mysql-0`**, CoreDNS actualiza la nueva IP y **`total_pedidos` sigue siendo `2`**.
 
