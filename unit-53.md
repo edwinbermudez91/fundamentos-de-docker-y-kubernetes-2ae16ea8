@@ -41,22 +41,27 @@ kubectl wait --for=condition=ready pod/pod-almacenamiento-local --timeout=60s
 kubectl get pod pod-almacenamiento-local -o wide
 kubectl describe pod pod-almacenamiento-local
 
-# 2. Validar carpetas y archivos iniciales con exec (1 línea en cada archivo)
+# 2. Ver los logs y validar carpetas con exec (1 línea en cada archivo)
+kubectl logs pod-almacenamiento-local
 kubectl exec pod-almacenamiento-local -- ls -la /tmp-bandeja /nodo-estante
-kubectl exec pod-almacenamiento-local -- sh -c "cat /tmp-bandeja/pedidos.log && echo '---' && cat /nodo-estante/historial.log"
 
-# 3. Borra el Pod, recréalo y compara
+# 3. Guardar el nodo actual, borrar el Pod y recrearlo en el MISMO nodo
+NODO=$(kubectl get pod pod-almacenamiento-local -o jsonpath='{.spec.nodeName}')
+echo "Nodo actual: $NODO"
 kubectl delete pod pod-almacenamiento-local
-kubectl apply -f semana-04-configuracion-almacenamiento/1.ejemplos/04-volumen-emptydir-vs-hostpath.yaml
+sed "s/^spec:/spec:\n  nodeName: $NODO/" semana-04-configuracion-almacenamiento/1.ejemplos/04-volumen-emptydir-vs-hostpath.yaml | kubectl apply -f -
 kubectl wait --for=condition=ready pod/pod-almacenamiento-local --timeout=60s
-kubectl get pod pod-almacenamiento-local -o wide
+
+# 4. Revisar logs y archivos: emptyDir tiene 1 línea y hostPath conserva 2 líneas
+kubectl logs pod-almacenamiento-local
 kubectl exec pod-almacenamiento-local -- sh -c "cat /tmp-bandeja/pedidos.log && echo '---' && cat /nodo-estante/historial.log"
 ```
-> 💡 **Respuesta esperada (si quedó en el mismo nodo):**
+> 💡 **Respuesta esperada:**
 > ```text
-> Tue Nov 24 18:51:02 UTC 2026
-> ---
-> Tue Nov 24 18:50:10 UTC 2026
-> Tue Nov 24 18:51:02 UTC 2026
+> === Contenido de /tmp-bandeja/pedidos.log (emptyDir) ===
+> [emptyDir] Thu Nov 26 13:57:40 UTC 2026 | nodo: k3s-worker-1
+> === Contenido de /nodo-estante/historial.log (hostPath) ===
+> [hostPath] Thu Nov 26 13:56:33 UTC 2026 | nodo: k3s-worker-1
+> [hostPath] Thu Nov 26 13:57:40 UTC 2026 | nodo: k3s-worker-1
 > ```
-> `/tmp-bandeja/pedidos.log` (`emptyDir`) reinicia con **1 línea nueva**, mientras que `/nodo-estante/historial.log` (`hostPath`) conserva **2 líneas** (si en un clúster multi-nodo cayó en otro worker distinto, tendrá solo 1 línea).
+> `/tmp-bandeja/pedidos.log` (`emptyDir`) reinicia con **1 línea nueva**, mientras que `/nodo-estante/historial.log` (`hostPath`) conserva **2 líneas** en el mismo nodo `$NODO`.
