@@ -141,71 +141,71 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 <details>
 <summary><b>🐳 Semana 00: Fundamentos de Docker (8 unidades — Conceptos, 6 Labs y 5 Retos)</b></summary>
 
-- **Conceptos:** `unit-10` — Fundamentos de Docker (De Código a Contenedor)
-- **Labs 1–6:** Nginx Alpine (`unit-11`), API Python + `.dockerignore` (`unit-12`), Redes Docker (`unit-13`), Volúmenes (`unit-14`), Registry Harbor (`unit-15`), IA Local con Ollama (`unit-16`)
-- **Retos:** 5 Retos Rotos de Docker (`unit-17`)
+- **Conceptos:** `unit-10` — [Guía Semana 00](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-00-fundamentos-docker)
+- **Labs 1–6:** [Ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-00-fundamentos-docker/1.ejemplos) — Nginx Alpine (`unit-11`), API Python (`unit-12`), Redes (`unit-13`), Volúmenes (`unit-14`), Harbor (`unit-15`), Ollama (`unit-16`)
+- **Retos:** [5 Retos Rotos de Docker](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-00-fundamentos-docker/2.reto-roto) (`unit-17`)
 
 </details>
 
 <details>
 <summary><b>🌱 Semana 01: Arquitectura de Kubernetes y Pods (9 unidades — Conceptos, 7 Labs y 4 Retos)</b></summary>
 
-- **Conceptos:** `unit-20` — Control Plane vs Worker Nodes y Ciclo del Pod
-- **Labs 0–7:** Kind + Headlamp (`unit-21`), Primer Pod (`unit-22`), Pod Multi-contenedor (`unit-23`), Recursos y Env (`unit-24`), Init Containers (`unit-25`), Health Checks (`unit-26`), Ollama en Pod y Observabilidad (`unit-27`)
-- **Retos:** 4 Retos Rotos de Pods (`unit-28`)
+- **Conceptos:** `unit-20` — [Guía Semana 01](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura)
+- **Labs 0–7:** [Ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura/1.ejemplos) — Kind + Headlamp (`unit-21`), Primer Pod (`unit-22`), Multi-contenedor (`unit-23`), Recursos y Env (`unit-24`), Init Containers (`unit-25`), Health Checks (`unit-26`), Ollama y Observabilidad (`unit-27`)
+- **Retos:** [4 Retos Rotos de Pods](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura/2.reto-roto) (`unit-28`)
 
 </details>
 
 <details>
 <summary><b>🔄 Semana 02: Deployments y Autorreparación (6 unidades — Conceptos, 5 Labs y 4 Retos)</b></summary>
 
-- **Conceptos:** `unit-30` — ReplicaSets, Estado Deseado y Self-Healing
-- **Labs 1–5:** Primer Deployment (`unit-31`), Rolling Update y Rollback (`unit-32`), Estrategia Recreate (`unit-33`), Recursos y Probes (`unit-34`)
-- **Retos:** 4 Retos Rotos de Deployments (`unit-35`)
+- **Conceptos:** `unit-30` — [Guía Semana 02](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-02-deployments)
+- **Labs 1–5:** [Ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-02-deployments/1.ejemplos) — Primer Deployment (`unit-31`), Rolling Update y Rollback (`unit-32`), Recreate (`unit-33`), Recursos y Probes (`unit-34`)
+- **Retos:** [4 Retos Rotos de Deployments](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-02-deployments/2.reto-roto) (`unit-35`)
 
 </details>
 
 <details>
 <summary><b>🌐 Semana 03: Redes, Services y Gateway API (13 unidades — Conceptos, 10 Labs y 4 Retos)</b></summary>
 
-- **Conceptos:** `unit-40` — IPs efímeras, Services, CoreDNS y Gateway API
-- **Labs 1–10:** `ClusterIP` (`unit-41`), `NodePort` (`unit-42`), `CoreDNS` (`unit-43`), `Gateway API` y variantes (`unit-44`–`unit-46`), Frontend + Backend y Canary (`unit-47`), AI Gateway y Cilium LoadBalancer (`unit-48`–`unit-48c`)
-- **Retos:** 4 Retos Rotos de Redes (`unit-49`)
+- **Conceptos:** `unit-40` — [Guía Semana 03](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway)
+- **Labs 1–10:** [Ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway/1.ejemplos) — `ClusterIP` (`unit-41`), `NodePort` (`unit-42`), `CoreDNS` (`unit-43`), `Gateway API` (`unit-44`–`unit-46`), Frontend + Backend y Canary (`unit-47`), AI Gateway y Cilium LoadBalancer (`unit-48`–`unit-48c`)
+- **Retos:** [4 Retos Rotos de Redes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway/2.reto-roto) (`unit-49`)
 
 </details>
 
 <details open>
 <summary><b>💾 Semana 04: Configuración y Almacenamiento (8 unidades — Conceptos, 8 Labs y 5 Retos) — 🔥 En curso</b></summary>
 
-- **Conceptos:** `unit-50` — `ConfigMaps`, `Secrets` y Volúmenes (`PV/PVC`)
-- **Labs 1–2:** `ConfigMaps` (Variables y Archivos en Nginx + rotación) (`unit-51`)
-- **Lab 3:** `Secrets` (App 3 Capas: Frontend ➔ Backend ➔ PostgreSQL + ConfigMap `index.html`) (`unit-52`)
-- **Lab 4:** Volúmenes efímeros (`emptyDir`) vs Nodo (`hostPath`) (`unit-53`)
-- **Lab 5:** `PV` y `PVC` Paso a Paso (`Available` ➔ `Bound` ➔ Persistencia entre Pods) (`unit-53a`)
-- **Labs 6–7:** `PV` + `PVC` Manual y `StorageClass` Dinámico (`unit-54`)
-- **Lab 8:** `StatefulSet` (MySQL) + `Headless Service` + Backend + Frontend (`unit-54a`)
-- **Retos:** 5 Retos Rotos de Configuración y Storage (`unit-55`)
+- **Conceptos:** `unit-50` — [Guía Semana 04](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-04-configuracion-almacenamiento)
+- **Labs 1–2:** [01-configmap-variables-entorno.yaml](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/1.ejemplos/01-configmap-variables-entorno.yaml) y [02-configmap-volumen-archivo.yaml](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/1.ejemplos/02-configmap-volumen-archivo.yaml) (`unit-51`)
+- **Lab 3:** [03-secret-credenciales.yaml](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/1.ejemplos/03-secret-credenciales.yaml) (`unit-52`)
+- **Lab 4:** [04-volumen-emptydir-vs-hostpath.yaml](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/1.ejemplos/04-volumen-emptydir-vs-hostpath.yaml) (`unit-53`)
+- **Lab 5:** [05-pv-pvc-paso-a-paso.yaml](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/1.ejemplos/05-pv-pvc-paso-a-paso.yaml) (`unit-53a`)
+- **Labs 6–7:** [06-pv-pvc-almacenamiento-persistente.yaml](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/1.ejemplos/06-pv-pvc-almacenamiento-persistente.yaml) y [07-storageclass-dinamico-stateful.yaml](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/1.ejemplos/07-storageclass-dinamico-stateful.yaml) (`unit-54`)
+- **Lab 8:** [08-statefulset-mysql-headless-app.yaml](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/1.ejemplos/08-statefulset-mysql-headless-app.yaml) (`unit-54a`)
+- **Retos:** [5 Retos Rotos de Configuración y Storage](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-04-configuracion-almacenamiento/2.reto-roto) (`unit-55`)
 
 </details>
 
 <details>
 <summary><b>🛡️ Semana 05: Operación, Seguridad y RBAC (5 unidades — Conceptos, 6 Labs y 4 Retos)</b></summary>
 
-- **Conceptos:** `unit-60` — Salud, Límites, Seguridad y RBAC
-- **Labs 1–2:** Sondas (`Startup`/`Readiness`/`Liveness`) y `OOMKilled` (`unit-61`)
-- **Labs 3–4:** `ResourceQuota`, `LimitRange` y `SecurityContext` (`unit-62`)
-- **Labs 5–6:** `RBAC` y `NetworkPolicy` (`unit-63`)
-- **Retos:** 4 Retos Rotos de Seguridad (`unit-64`)
+- **Conceptos:** `unit-60` — [Guía Semana 05](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-05-operacion-seguridad)
+- **Labs 1–2:** [Probes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/1.ejemplos/01-probes-salud-startup-liveness-readiness.yaml) y [OOMKilled](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml) (`unit-61`)
+- **Labs 3–4:** [ResourceQuota/LimitRange](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/1.ejemplos/03-namespace-resourcequota-limitrange.yaml) y [SecurityContext](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/1.ejemplos/04-security-context-nonroot.yaml) (`unit-62`)
+- **Labs 5–6:** [RBAC](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/1.ejemplos/05-rbac-serviceaccount-role.yaml) y [NetworkPolicy](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/1.ejemplos/06-networkpolicy-aislamiento.yaml) (`unit-63`)
+- **Retos:** [4 Retos Rotos de Seguridad](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-05-operacion-seguridad/2.reto-roto) (`unit-64`)
 
 </details>
 
 <details>
 <summary><b>⚓ Semana 06: Empaquetado con Helm (4 unidades — Conceptos, 5 Labs y 6 Retos)</b></summary>
 
-- **Conceptos:** `unit-70` — Arquitectura de Helm (`Chart.yaml`, `values.yaml`, `templates/`)
-- **Labs 1–2:** Repositorios públicos (`bitnami/nginx`) y anatomía de `kubecafe-chart/` (`unit-71`)
-- **Labs 3–5:** `lint`/`template` (`dev` vs `prod`), `upgrade`/`history`/`rollback` y `helm test` (`unit-72`)
-- **Retos:** 6 Retos Rotos de Helm, incluyendo `helm test` e interactivo CLI (`unit-73`)
+- **Conceptos:** `unit-70` — [Guía Semana 06](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-06-helm)
+- **Labs 1–2:** `bitnami/nginx` y [kubecafe-chart/](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-06-helm/1.ejemplos/kubecafe-chart) (`unit-71`)
+- **Labs 3–5:** [Guía Helm](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-06-helm/1.ejemplos) — `lint`/`template`, `upgrade`/`rollback` y `helm test` (`unit-72`)
+- **Retos:** [6 Retos Rotos de Helm](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-06-helm/2.reto-roto) (`unit-73`)
 
 </details>
 
