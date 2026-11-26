@@ -28,6 +28,8 @@ cover: __static__/cover.png
 # ☸️ De Cero a Capitán en Kubernetes
 ### Workshop Práctico de 7 Módulos (Semanas 00–06) — Cloud Native Medellín 🏔️☕
 
+![De Cero a Capitán en Kubernetes — Cloud Native Medellín](__static__/cover.png)
+
 > **Un entrenamiento vivo, interactivo y abierto, construido por y para la comunidad.**  
 > Aprende haciendo, rompe cosas sin miedo en tu laboratorio y da tus primeros pasos en el ecosistema Cloud Native y Open Source.
 
