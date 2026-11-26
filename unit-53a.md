@@ -108,8 +108,27 @@ kubectl delete pod pod-escritor
 
 ### Paso 4: Conecta un segundo Pod distinto (`nginx`) al mismo `PVC` y revisa sus eventos
 ```bash
-cd Fundamentos-Kubernetes
-sed "s/^spec:/spec:\n  nodeName: $NODO/" semana-04-configuracion-almacenamiento/1.ejemplos/05-pv-pvc-paso-a-paso.yaml | kubectl apply -f -
+kubectl apply -f - <<EOF
+apiVersion: v1
+kind: Pod
+metadata:
+  name: recetario-web
+spec:
+  nodeName: $NODO
+  containers:
+    - name: nginx
+      image: nginx:alpine
+      ports:
+        - containerPort: 80
+      volumeMounts:
+        - name: disco-recetario
+          mountPath: /usr/share/nginx/html
+  volumes:
+    - name: disco-recetario
+      persistentVolumeClaim:
+        claimName: recetario-pvc
+EOF
+
 kubectl wait --for=condition=ready pod/recetario-web --timeout=60s
 kubectl describe pod recetario-web
 kubectl describe pvc recetario-pvc | grep -E "Status:|Volume:|Used By:"
