@@ -133,11 +133,13 @@ EOF
 
 kubectl wait --for=condition=ready pod/recetario-web --timeout=60s
 kubectl describe pod recetario-web
-kubectl describe pvc recetario-pvc | grep -E "Status:|Volume:|Used By:"
+kubectl describe pvc recetario-pvc
 kubectl exec recetario-web -- cat /usr/share/nginx/html/index.html
 kubectl exec recetario-web -- wget -qO- http://localhost
 ```
-> 💡 **Respuesta esperada:** en `describe` verás los eventos de arranque y `Used By: recetario-web`, y `cat`/`wget` muestran `<h1>☕ Receta Persistente Guardada por Pod 1</h1>` intacto.
+> 💡 **Respuesta esperada:**
+> - En `kubectl describe pvc recetario-pvc` verás `Used By: recetario-web` y en `Conditions:` **`Unused: False`** con **`Reason: PodUsingPVC`** (*«Falso que esté sin usar»* = **sí está en uso** por un Pod, activando la protección contra borrado accidental; al eliminar el Pod cambia a `Unused: True`).
+> - En `describe pod` verás los eventos de arranque, y `cat`/`wget` muestran `<h1>☕ Receta Persistente Guardada por Pod 1</h1>` intacto.
 
 ### Paso 5: Exponer `recetario-web` rápidamente como `NodePort` por comando
 ```bash
