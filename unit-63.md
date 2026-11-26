@@ -9,11 +9,20 @@ createdAt: 2026-11-25
 updatedAt: 2026-11-25
 playgrounds:
   k3s: {}
+challenges:
+  kubecafe-s05-rbac-seguridad-e7a98d18: {}
 ---
 
 # 🪪 Labs 5 y 6: `RBAC` y Aislamiento de Red (`NetworkPolicy`)
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s`)
+### 🎯 Reto Interactivo con Validación Automática en iximiuz Labs
+::card
+---
+:challenge: challenges.kubecafe-s05-rbac-seguridad-e7a98d18
+---
+::
+
+### 💡 Consola Libre (`k3s`)
 ::card
 ---
 :playground: playgrounds.k3s

@@ -10,11 +10,20 @@ updatedAt: 2026-11-25
 
 playgrounds:
   k3s: {}
+challenges:
+  kubecafe-s04-statefulset-mysql-c5e6583d: {}
 ---
 
 # 🗄️ Lab 8: `StatefulSet` (MySQL) + `Headless Service` + Backend + Frontend
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s`)
+### 🎯 Reto Interactivo con Validación Automática en iximiuz Labs
+::card
+---
+:challenge: challenges.kubecafe-s04-statefulset-mysql-c5e6583d
+---
+::
+
+### 💡 Consola Libre (`k3s`)
 ::card
 ---
 :playground: playgrounds.k3s

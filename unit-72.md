@@ -9,11 +9,20 @@ createdAt: 2026-11-25
 updatedAt: 2026-11-25
 playgrounds:
   k3s: {}
+challenges:
+  kubecafe-s06-helm-rollback-f8d3bd86: {}
 ---
 
 # 🔄 Labs 3, 4 y 5: Ciclo de Vida Completo con Helm
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s` con Helm)
+### 🎯 Reto Interactivo con Validación Automática en iximiuz Labs
+::card
+---
+:challenge: challenges.kubecafe-s06-helm-rollback-f8d3bd86
+---
+::
+
+### 💡 Consola Libre (`k3s`)
 ::card
 ---
 :playground: playgrounds.k3s
