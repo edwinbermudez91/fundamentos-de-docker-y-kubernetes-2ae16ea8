@@ -42,6 +42,11 @@ kubectl exec inventario-bodega-pod -- ls -la /datos
 > ℹ️ **Diferencia clave con el Lab 7:** en el **Lab 6** usamos `storageClassName: manual` (etiqueta que **no** existe en `kubectl get sc`) para emparejar el `PVC` con un `PV` creado a mano. En el **Lab 7** no creas ningún `PV`: usas el **`StorageClass` real** del clúster (`local-path` en iximiuz Labs, `standard` en Kind) y Kubernetes crea el `PV` automáticamente.
 
 ### Lab 7: `StorageClass` Dinámico + Prueba de Persistencia
+En este lab **no creas ningún `PV` a mano**. Usamos **Rancher `local-path-provisioner`**:
+- **`volumeBindingMode: WaitForFirstConsumer`**: espera a que Kubernetes decida en qué nodo correrá el Pod para crear allí el disco.
+- **Carpeta automática**: un `helperPod` temporal crea una carpeta en `/opt/local-path-provisioner/`, genera el `PV` y pasa tu `PVC` a **`Bound`**.
+- **`reclaimPolicy: Delete`**: al borrar el `PVC`, elimina el `PV` automáticamente.
+
 ```bash
 # 1. Ver si existe un StorageClass por defecto:
 kubectl get storageclass
