@@ -71,10 +71,12 @@ EOF
 
 kubectl get pv recetario-pv
 kubectl get pvc recetario-pvc
+kubectl describe pv recetario-pv
+kubectl describe pvc recetario-pvc
 ```
-> 💡 **Respuesta esperada:** tanto `recetario-pv` como `recetario-pvc` pasan a **`Bound`** (`CLAIM: default/recetario-pvc`).
+> 💡 **Respuesta esperada:** tanto `recetario-pv` como `recetario-pvc` pasan a **`Bound`** (`CLAIM: default/recetario-pvc`), y en `kubectl describe pvc recetario-pvc` verás `Used By: <none>` y la sección `Events:`.
 
-### Paso 3: Crea un primer Pod (`pod-escritor`), guarda un archivo y bórralo
+### Paso 3: Crea un primer Pod (`pod-escritor`), revisa sus eventos (`describe`) y bórralo
 ```bash
 kubectl apply -f - <<'EOF'
 apiVersion: v1
@@ -96,17 +98,22 @@ spec:
 EOF
 
 kubectl wait --for=condition=ready pod/pod-escritor --timeout=60s
+kubectl describe pod pod-escritor
+kubectl describe pvc recetario-pvc | grep -E "Status:|Volume:|Used By:"
 kubectl exec pod-escritor -- cat /datos/index.html
+NODO=$(kubectl get pod pod-escritor -o jsonpath='{.spec.nodeName}')
 kubectl delete pod pod-escritor
 ```
-> 💡 **Respuesta esperada:** imprime `<h1>☕ Receta Persistente Guardada por Pod 1</h1>` y luego `pod "pod-escritor" deleted`.
+> 💡 **Respuesta esperada:** en `kubectl describe pod pod-escritor` verás `Events:` (`Scheduled`, `Pulled`, `Created`, `Started`), en el PVC `Used By: pod-escritor`, luego imprime `<h1>☕ Receta Persistente Guardada por Pod 1</h1>` y `pod "pod-escritor" deleted`.
 
-### Paso 4: Conecta un segundo Pod distinto (`nginx`) al mismo `PVC`
+### Paso 4: Conecta un segundo Pod distinto (`nginx`) al mismo `PVC` y revisa sus eventos
 ```bash
 cd Fundamentos-Kubernetes
-kubectl apply -f semana-04-configuracion-almacenamiento/1.ejemplos/05-pv-pvc-paso-a-paso.yaml
+sed "s/^spec:/spec:\n  nodeName: $NODO/" semana-04-configuracion-almacenamiento/1.ejemplos/05-pv-pvc-paso-a-paso.yaml | kubectl apply -f -
 kubectl wait --for=condition=ready pod/recetario-web --timeout=60s
+kubectl describe pod recetario-web
+kubectl describe pvc recetario-pvc | grep -E "Status:|Volume:|Used By:"
 kubectl exec recetario-web -- cat /usr/share/nginx/html/index.html
 kubectl exec recetario-web -- wget -qO- http://localhost
 ```
-> 💡 **Respuesta esperada:** `<h1>☕ Receta Persistente Guardada por Pod 1</h1>` — el segundo Pod (`nginx`) lee exactamente lo que escribió el primero (`busybox`) antes de ser eliminado.
+> 💡 **Respuesta esperada:** en `describe` verás los eventos de arranque y `Used By: recetario-web`, y `cat`/`wget` muestran `<h1>☕ Receta Persistente Guardada por Pod 1</h1>` intacto.
