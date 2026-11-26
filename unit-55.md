@@ -1,0 +1,42 @@
+---
+kind: unit
+
+title: "💾 Semana 04 • Retos: Los 5 Retos Rotos de Configuración y Storage (+50 XP)"
+
+name: modulo-04-retos-rotos
+
+createdAt: 2026-11-20
+updatedAt: 2026-11-20
+
+challenges:
+  storage-make-service-refuse-to-start-without-data-volume: {}
+---
+
+# 💥 Retos Rotos de la Semana 04 (+50 XP)
+
+### 🎯 Práctica Interactiva en iximiuz Labs (Marca tu progreso automáticamente)
+::card
+---
+:challenge: challenges.storage-make-service-refuse-to-start-without-data-volume
+---
+::
+
+---
+
+Reproduce, diagnostica (`kubectl describe`, `kubectl get pv,pvc,cm,secrets`) y repara los **5 manifiestos rotos** en `semana-04-configuracion-almacenamiento/2.reto-roto/`:
+
+| # | Archivo | Síntoma |
+| :-: | :--- | :--- |
+| **01** | `01-configmap-clave-inexistente.yaml` | `CreateContainerConfigError` |
+| **02** | `02-secret-base64-roto.yaml` | `CreateContainerConfigError` (`secretKeyRef`) |
+| **03** | `03-pvc-pendiente-storageclass.yaml` | `PVC` atascado en `Pending` |
+| **04** | `04-volumen-mountpath-roto.yaml` | `volumeMounts.name` != `volumes.name` |
+| **05** | `05-configmap-volumen-roto.yaml` | `ContainerCreating` (`MountVolume.SetUp failed`) |
+
+### Entrega en GitHub (+50 XP)
+```bash
+mkdir -p aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-04
+cp semana-04-configuracion-almacenamiento/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-04/
+./scripts/verificar-reto.sh <tu-usuario-github> semana-04
+```
+Repara los 5 archivos dentro de tu carpeta personal y envía tu Pull Request siguiendo el [Manual de la Comunidad](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/aportes-comunidad/README.md).

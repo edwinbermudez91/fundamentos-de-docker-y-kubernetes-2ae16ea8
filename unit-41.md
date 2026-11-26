@@ -1,0 +1,48 @@
+---
+kind: unit
+
+title: "🌐 Semana 03 • Lab 1: Service ClusterIP Interno y EndpointSlices"
+
+name: modulo-03-lab-01-service-clusterip
+
+createdAt: 2026-11-17
+updatedAt: 2026-11-19
+challenges:
+  docker-101-container-find-ip-address: {}
+---
+
+# 🤵 Laboratorio 1: Service `ClusterIP` Interno y `EndpointSlices`
+
+### 🎯 Práctica Interactiva en iximiuz Labs (Marca tu progreso automáticamente)
+Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marcar esta sección en verde:
+
+::card
+---
+:challenge: challenges.docker-101-container-find-ip-address
+---
+::
+
+---
+
+## 📦 Paso 0: Prepara el repositorio
+```bash
+# 1. Clonar el repositorio oficial del workshop
+git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git
+
+# 2. Entrar a la raíz del repositorio
+cd Fundamentos-Kubernetes
+```
+
+## 🚀 Paso 1: Despliega la cocina y su Service interno
+```bash
+kubectl apply -f semana-03-services-gateway/1.ejemplos/01-service-clusterip-interno.yaml
+```
+
+## 🔍 Paso 2: Verifica el Service, sus `Endpoints` y `EndpointSlices`
+```bash
+kubectl get svc cocina-svc
+kubectl get endpoints cocina-svc
+kubectl get endpointslices -l kubernetes.io/service-name=cocina-svc
+kubectl get pods -l app=kubecafe-cocina -o wide
+```
+> 💡 Las IPs en `Endpoints` y `EndpointSlices` coinciden con las de los 2 Pods. Si borras un Pod, Kubernetes actualiza la lista automáticamente sin cambiar la IP de `cocina-svc`.
