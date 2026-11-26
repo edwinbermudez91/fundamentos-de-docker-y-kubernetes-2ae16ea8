@@ -13,7 +13,7 @@ playgrounds:
 
 # 🏢 Labs 3 y 4: Cuotas por Namespace y Endurecimiento (`SecurityContext`)
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s`)
+### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes)
 ::card
 ---
 :playground: playgrounds.k3s

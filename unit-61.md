@@ -13,7 +13,7 @@ playgrounds:
 
 # 🌡️ Labs 1 y 2: Probes (`Startup`/`Readiness`/`Liveness`) y `OOMKilled`
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s`)
+### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes)
 ::card
 ---
 :playground: playgrounds.k3s

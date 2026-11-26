@@ -13,7 +13,7 @@ playgrounds:
 
 # ⚓ Los 6 Retos Rotos de la Semana 06 (+60 XP)
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s` con Helm)
+### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes con Helm)
 ::card
 ---
 :playground: playgrounds.k3s

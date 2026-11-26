@@ -14,7 +14,7 @@ playgrounds:
 
 # 🔐 Lab 3: `Secrets` para Credenciales Sensibles (`Opaque`)
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s`)
+### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes)
 ::card
 ---
 :playground: playgrounds.k3s

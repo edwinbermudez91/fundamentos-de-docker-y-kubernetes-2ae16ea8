@@ -14,7 +14,7 @@ playgrounds:
 
 # 📦 Labs 6 y 7: `PV` + `PVC` Manual y `StorageClass` Dinámico
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s`)
+### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes)
 ::card
 ---
 :playground: playgrounds.k3s
@@ -39,7 +39,7 @@ kubectl logs inventario-bodega-pod
 kubectl exec inventario-bodega-pod -- ls -la /datos
 ```
 > 💡 **Respuesta esperada:** Tanto el `PV` como el `PVC` mostrarán estado **`Bound`**.  
-> ℹ️ **Diferencia clave con el Lab 7:** en el **Lab 6** usamos `storageClassName: manual` (etiqueta que **no** existe en `kubectl get sc`) para emparejar el `PVC` con un `PV` creado a mano. En el **Lab 7** no creas ningún `PV`: usas el **`StorageClass` real** del clúster (`local-path` en `k3s`, `standard` en `Kind`) y Kubernetes crea el `PV` automáticamente.
+> ℹ️ **Diferencia clave con el Lab 7:** en el **Lab 6** usamos `storageClassName: manual` (etiqueta que **no** existe en `kubectl get sc`) para emparejar el `PVC` con un `PV` creado a mano. En el **Lab 7** no creas ningún `PV`: usas el **`StorageClass` real** del clúster (`local-path` en iximiuz Labs, `standard` en Kind) y Kubernetes crea el `PV` automáticamente.
 
 ### Lab 7: `StorageClass` Dinámico + Prueba de Persistencia
 ```bash

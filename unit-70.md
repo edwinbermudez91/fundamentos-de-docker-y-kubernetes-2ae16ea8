@@ -13,7 +13,7 @@ playgrounds:
 
 # ⚓ Módulo 06: Conceptos — Empaquetado y Despliegues con Helm
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s` con Helm)
+### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes con Helm)
 ::card
 ---
 :playground: playgrounds.k3s

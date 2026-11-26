@@ -13,7 +13,7 @@ playgrounds:
 
 # 💥 Retos Rotos de la Semana 05 (+40 XP)
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s`)
+### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes)
 ::card
 ---
 :playground: playgrounds.k3s

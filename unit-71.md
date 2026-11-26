@@ -13,7 +13,7 @@ playgrounds:
 
 # 📦 Labs 1 y 2: Repositorios Públicos y Anatomía de un Chart
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s` con Helm)
+### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes con Helm)
 ::card
 ---
 :playground: playgrounds.k3s

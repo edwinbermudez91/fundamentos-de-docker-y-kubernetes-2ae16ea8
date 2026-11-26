@@ -14,7 +14,7 @@ playgrounds:
 
 # ⏳ Lab 4: `emptyDir` (Efímero) vs `hostPath` (Nodo)
 
-### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes `k3s`)
+### 🎯 Consola Interactiva en iximiuz Labs (Clúster Kubernetes)
 ::card
 ---
 :playground: playgrounds.k3s
@@ -59,9 +59,9 @@ kubectl exec pod-almacenamiento-local -- sh -c "cat /tmp-bandeja/pedidos.log && 
 > 💡 **Respuesta esperada:**
 > ```text
 > === Contenido de /tmp-bandeja/pedidos.log (emptyDir) ===
-> [emptyDir] Thu Nov 26 13:57:40 UTC 2026 | nodo: k3s-worker-1
+> [emptyDir] Thu Nov 26 13:57:40 UTC 2026 | nodo: node-01
 > === Contenido de /nodo-estante/historial.log (hostPath) ===
-> [hostPath] Thu Nov 26 13:56:33 UTC 2026 | nodo: k3s-worker-1
-> [hostPath] Thu Nov 26 13:57:40 UTC 2026 | nodo: k3s-worker-1
+> [hostPath] Thu Nov 26 13:56:33 UTC 2026 | nodo: node-01
+> [hostPath] Thu Nov 26 13:57:40 UTC 2026 | nodo: node-01
 > ```
 > `/tmp-bandeja/pedidos.log` (`emptyDir`) reinicia con **1 línea nueva**, mientras que `/nodo-estante/historial.log` (`hostPath`) conserva **2 líneas** en el mismo nodo `$NODO`.

@@ -22,7 +22,7 @@ challenges:
 ---
 ::
 
-### 💡 Consola Libre (`k3s`)
+### 💡 Consola Libre en iximiuz Labs
 ::card
 ---
 :playground: playgrounds.k3s
