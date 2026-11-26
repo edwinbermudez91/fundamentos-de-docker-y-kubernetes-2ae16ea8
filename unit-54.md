@@ -43,7 +43,15 @@ kubectl exec inventario-bodega-pod -- ls -la /datos
 
 ### Lab 7: `StorageClass` Dinámico + Prueba de Persistencia
 ```bash
+# 1. Ver si existe un StorageClass por defecto:
 kubectl get storageclass
+
+# Si no aparece ninguno ("No resources found"), instala local-path y márcalo como default:
+kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.37/deploy/local-path-storage.yaml
+kubectl patch storageclass local-path -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
+kubectl get storageclass
+
+# 2. Aplicar el PVC dinámico y el Deployment:
 kubectl apply -f semana-04-configuracion-almacenamiento/1.ejemplos/07-storageclass-dinamico-stateful.yaml
 kubectl wait --for=condition=available deployment/caja-persistente --timeout=90s
 kubectl get pvc,pv

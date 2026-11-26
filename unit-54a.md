@@ -44,6 +44,8 @@ En un `Deployment`, los Pods tienen nombres aleatorios y comparten un mismo disc
    `mysql-0.mysql-headless.default.svc.cluster.local`
 
 ### Paso 1: Despliega MySQL, el `Headless Service`, el Backend y el Frontend
+> *(Requisito: asegúrate de tener un `StorageClass` por defecto con `kubectl get sc`. Si no hay ninguno, instálalo como en el Lab 7 con `local-path-provisioner` + `kubectl patch storageclass local-path ...`).*
+
 ```bash
 cd Fundamentos-Kubernetes
 kubectl apply -f semana-04-configuracion-almacenamiento/1.ejemplos/08-statefulset-mysql-headless-app.yaml
