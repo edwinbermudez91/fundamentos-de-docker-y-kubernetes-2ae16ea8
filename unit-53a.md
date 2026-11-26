@@ -50,7 +50,8 @@ EOF
 
 kubectl get pv recetario-pv
 ```
-> 💡 **Respuesta esperada:** `STATUS` aparece como **`Available`** y `CLAIM` está vacío.
+> 💡 **Respuesta esperada:** `STATUS` aparece como **`Available`** y `CLAIM` está vacío.  
+> ℹ️ **Nota:** `storageClassName: manual-lab5` **no crea un objeto `StorageClass`** (`kubectl get sc` no lo mostrará). En `PV`/`PVC` manuales sirve solo como etiqueta de coincidencia para emparejar el `PV` con el `PVC` sin activar el aprovisionador dinámico.
 
 ### Paso 2: Crea el `PVC` y observa cómo ambos pasan a `Bound`
 ```bash
