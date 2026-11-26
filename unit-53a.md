@@ -136,3 +136,14 @@ kubectl exec recetario-web -- cat /usr/share/nginx/html/index.html
 kubectl exec recetario-web -- wget -qO- http://localhost
 ```
 > 💡 **Respuesta esperada:** en `describe` verás los eventos de arranque y `Used By: recetario-web`, y `cat`/`wget` muestran `<h1>☕ Receta Persistente Guardada por Pod 1</h1>` intacto.
+
+### Paso 5: Exponer `recetario-web` rápidamente como `NodePort` por comando
+```bash
+kubectl expose pod recetario-web --type=NodePort --port=80 --name=recetario-web-svc
+kubectl get svc recetario-web-svc
+
+NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+NODE_PORT=$(kubectl get svc recetario-web-svc -o jsonpath='{.spec.ports[0].nodePort}')
+curl -s http://$NODE_IP:$NODE_PORT
+```
+> 💡 **Respuesta esperada:** `service/recetario-web-svc exposed`, `TYPE: NodePort` (`80:3xxxx/TCP`) y `curl` devuelve `<h1>☕ Receta Persistente Guardada por Pod 1</h1>`.
