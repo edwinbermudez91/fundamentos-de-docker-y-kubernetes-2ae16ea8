@@ -38,7 +38,8 @@ kubectl describe pod inventario-bodega-pod
 kubectl logs inventario-bodega-pod
 kubectl exec inventario-bodega-pod -- ls -la /datos
 ```
-> 💡 **Respuesta esperada:** Tanto el `PV` como el `PVC` mostrarán estado **`Bound`**.
+> 💡 **Respuesta esperada:** Tanto el `PV` como el `PVC` mostrarán estado **`Bound`**.  
+> ℹ️ **Diferencia clave con el Lab 7:** en el **Lab 6** usamos `storageClassName: manual` (etiqueta que **no** existe en `kubectl get sc`) para emparejar el `PVC` con un `PV` creado a mano. En el **Lab 7** no creas ningún `PV`: usas el **`StorageClass` real** del clúster (`local-path` en `k3s`, `standard` en `Kind`) y Kubernetes crea el `PV` automáticamente.
 
 ### Lab 7: `StorageClass` Dinámico + Prueba de Persistencia
 ```bash
