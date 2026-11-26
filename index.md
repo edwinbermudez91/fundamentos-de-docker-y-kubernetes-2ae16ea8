@@ -134,6 +134,79 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 | **05** | **🛡️ Semana 05: Operación y Seguridad** | `Startup/Liveness/Readiness Probes`, `OOMKilled`, `ResourceQuota`, `SecurityContext`, `RBAC` y `NetworkPolicy`. | 🟢 Disponible |
 | **06** | **⚓ Semana 06: Empaquetado con Helm** | `Helm Charts`, `values.yaml`, Go templates, `lint`/`template`, `upgrade`/`rollback`, `helm test` y **6 Retos**. | 🟢 Disponible |
 
+### 📂 Explorar Unidades por Semana (Contraer / Expandir)
+
+<details>
+<summary><b>🐳 Semana 00: Fundamentos de Docker (9 unidades — Conceptos, 6 Labs y 5 Retos)</b></summary>
+
+- **Conceptos:** `unit-10` — Fundamentos de Docker (De Código a Contenedor)
+- **Labs 1–6:** Nginx Alpine (`unit-11`), API Python + `.dockerignore` (`unit-12`), Redes Docker (`unit-13`), Volúmenes (`unit-14`), Registry Harbor (`unit-15`), IA Local con Ollama (`unit-16`)
+- **Retos:** 5 Retos Rotos de Docker (`unit-17`)
+
+</details>
+
+<details>
+<summary><b>🌱 Semana 01: Arquitectura de Kubernetes y Pods (9 unidades — Conceptos, 7 Labs y 4 Retos)</b></summary>
+
+- **Conceptos:** `unit-20` — Control Plane vs Worker Nodes y Ciclo del Pod
+- **Labs 0–7:** Kind + Headlamp (`unit-21`), Primer Pod (`unit-22`), Pod Multi-contenedor (`unit-23`), Recursos y Env (`unit-24`), Init Containers (`unit-25`), Health Checks (`unit-26`), Ollama en Pod y Observabilidad (`unit-27`)
+- **Retos:** 4 Retos Rotos de Pods (`unit-28`)
+
+</details>
+
+<details>
+<summary><b>🔄 Semana 02: Deployments y Autorreparación (6 unidades — Conceptos, 5 Labs y 4 Retos)</b></summary>
+
+- **Conceptos:** `unit-30` — ReplicaSets, Estado Deseado y Self-Healing
+- **Labs 1–5:** Primer Deployment (`unit-31`), Rolling Update y Rollback (`unit-32`), Estrategia Recreate (`unit-33`), Recursos y Probes (`unit-34`)
+- **Retos:** 4 Retos Rotos de Deployments (`unit-35`)
+
+</details>
+
+<details>
+<summary><b>🌐 Semana 03: Redes, Services y Gateway API (13 unidades — Conceptos, 10 Labs y 4 Retos)</b></summary>
+
+- **Conceptos:** `unit-40` — IPs efímeras, Services, CoreDNS y Gateway API
+- **Labs 1–10:** `ClusterIP` (`unit-41`), `NodePort` (`unit-42`), `CoreDNS` (`unit-43`), `Gateway API` y variantes (`unit-44`–`unit-46`), Frontend + Backend y Canary (`unit-47`), AI Gateway y Cilium LoadBalancer (`unit-48`–`unit-48c`)
+- **Retos:** 4 Retos Rotos de Redes (`unit-49`)
+
+</details>
+
+<details open>
+<summary><b>💾 Semana 04: Configuración y Almacenamiento (8 unidades — Conceptos, 8 Labs y 5 Retos) — 🔥 En curso</b></summary>
+
+- **Conceptos:** `unit-50` — `ConfigMaps`, `Secrets` y Volúmenes (`PV/PVC`)
+- **Labs 1–2:** `ConfigMaps` (Variables y Archivos en Nginx + rotación) (`unit-51`)
+- **Lab 3:** `Secrets` (App 3 Capas: Frontend ➔ Backend ➔ PostgreSQL + ConfigMap `index.html`) (`unit-52`)
+- **Lab 4:** Volúmenes efímeros (`emptyDir`) vs Nodo (`hostPath`) (`unit-53`)
+- **Lab 5:** `PV` y `PVC` Paso a Paso (`Available` ➔ `Bound` ➔ Persistencia entre Pods) (`unit-53a`)
+- **Labs 6–7:** `PV` + `PVC` Manual y `StorageClass` Dinámico (`unit-54`)
+- **Lab 8:** `StatefulSet` (MySQL) + `Headless Service` + Backend + Frontend (`unit-54a`)
+- **Retos:** 5 Retos Rotos de Configuración y Storage (`unit-55`)
+
+</details>
+
+<details>
+<summary><b>🛡️ Semana 05: Operación, Seguridad y RBAC (5 unidades — Conceptos, 6 Labs y 4 Retos)</b></summary>
+
+- **Conceptos:** `unit-60` — Salud, Límites, Seguridad y RBAC
+- **Labs 1–2:** Sondas (`Startup`/`Readiness`/`Liveness`) y `OOMKilled` (`unit-61`)
+- **Labs 3–4:** `ResourceQuota`, `LimitRange` y `SecurityContext` (`unit-62`)
+- **Labs 5–6:** `RBAC` y `NetworkPolicy` (`unit-63`)
+- **Retos:** 4 Retos Rotos de Seguridad (`unit-64`)
+
+</details>
+
+<details>
+<summary><b>⚓ Semana 06: Empaquetado con Helm (4 unidades — Conceptos, 5 Labs y 6 Retos)</b></summary>
+
+- **Conceptos:** `unit-70` — Arquitectura de Helm (`Chart.yaml`, `values.yaml`, `templates/`)
+- **Labs 1–2:** Repositorios públicos (`bitnami/nginx`) y anatomía de `kubecafe-chart/` (`unit-71`)
+- **Labs 3–5:** `lint`/`template` (`dev` vs `prod`), `upgrade`/`history`/`rollback` y `helm test` (`unit-72`)
+- **Retos:** 6 Retos Rotos de Helm, incluyendo `helm test` e interactivo CLI (`unit-73`)
+
+</details>
+
 ---
 
 ## 🏆 Rangos de Navegación (Gamificación)
