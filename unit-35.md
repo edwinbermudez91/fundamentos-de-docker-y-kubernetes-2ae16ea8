@@ -23,6 +23,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🔄 Semana 02 • Retos: Los 4 Retos Rotos de Deployments (+40 XP)](__static__/unit-35-diagrama.svg)
+
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio del Taller:** [Fundamentos-Kubernetes / semana-02-deployments/2.reto-roto](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-02-deployments/2.reto-roto)

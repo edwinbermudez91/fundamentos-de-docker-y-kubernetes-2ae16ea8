@@ -7,8 +7,8 @@ name: modulo-03-lab-02-service-nodeport
 
 createdAt: 2026-11-17
 updatedAt: 2026-11-19
-challenges:
-  docker-101-container-publish-port: {}
+playgrounds:
+  k3s: {}
 ---
 
 # 🔌 Laboratorio 2: Service `NodePort` Externo (`:30080`)
@@ -23,6 +23,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🌐 Semana 03 • Lab 2: Service NodePort Externo (:30080)](__static__/unit-42-diagrama.svg)
+
 
 ## 📦 Paso 0: Asegúrate de estar en la raíz del repositorio
 ```bash

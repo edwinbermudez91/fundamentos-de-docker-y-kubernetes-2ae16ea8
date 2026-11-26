@@ -22,6 +22,11 @@ playgrounds:
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![🛡️ Semana 05 • Labs 1 y 2: Sondas de Salud y OOMKilled](__static__/unit-61-diagrama.svg)
+
+
 ## 🌡️ Lab 1: Sondas de Salud (`Startup`, `Readiness` y `Liveness`)
 - **`startupProbe`**: espera a que la app termine de arrancar antes de activar las demás sondas.
 - **`readinessProbe`**: saca el Pod de los `Endpoints` del `Service` si falla (sin reiniciarlo).

@@ -23,6 +23,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🌱 Semana 01 • Retos: Los 4 Retos Rotos de Pods y Diagnóstico](__static__/unit-28-diagrama.svg)
+
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio del Taller:** [Fundamentos-Kubernetes / semana-01-arquitectura/2.reto-roto](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura/2.reto-roto)

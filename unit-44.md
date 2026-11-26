@@ -24,6 +24,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![🌐 Semana 03 • Lab 4: Modo Imperativo Paso a Paso](__static__/unit-44-diagrama.svg)
+
+
 Practica crear Services y probar FQDNs usando solo comandos imperativos:
 
 ```bash

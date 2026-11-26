@@ -7,8 +7,8 @@ name: modulo-03-retos-rotos
 
 createdAt: 2026-11-17
 updatedAt: 2026-11-19
-challenges:
-  access-docker-container-with-no-published-ports: {}
+playgrounds:
+  k3s: {}
 ---
 
 # 💥 Los 4 Retos Rotos de la Semana 03 (+40 XP)
@@ -23,6 +23,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🌐 Semana 03 • Retos: Los 4 Retos Rotos de Redes y Gateway API (+40 XP)](__static__/unit-49-diagrama.svg)
+
 
 Cada archivo en `semana-03-services-gateway/2.reto-roto/` tiene un fallo real de producción. Diagnostícalos, repáralos y sube tus soluciones a `aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-03/`.
 

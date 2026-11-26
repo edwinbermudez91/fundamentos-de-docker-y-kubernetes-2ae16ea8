@@ -24,6 +24,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![🌐 Semana 03 • Lab 3: Descubrimiento DNS con CoreDNS (FQDNs)](__static__/unit-43-diagrama.svg)
+
+
 ## 📦 Paso 0: Asegúrate de estar en la raíz del repositorio
 ```bash
 git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git 2>/dev/null || true

@@ -23,6 +23,11 @@ challenges:
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![💾 Semana 04 • Retos: Los 5 Retos Rotos de Configuración y Storage (+50 XP)](__static__/unit-55-diagrama.svg)
+
+
 Reproduce, diagnostica (`kubectl describe`, `kubectl get pv,pvc,cm,secrets`) y repara los **5 manifiestos rotos** en `semana-04-configuracion-almacenamiento/2.reto-roto/`:
 
 | # | Archivo | Síntoma |

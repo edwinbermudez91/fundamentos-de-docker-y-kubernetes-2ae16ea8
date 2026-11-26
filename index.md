@@ -22,7 +22,7 @@ tagz:
 createdAt: 2026-10-23
 updatedAt: 2026-11-25
 
-# cover: __static__/cover.png
+cover: __static__/cover.png
 ---
 
 # ☸️ De Cero a Capitán en Kubernetes
@@ -137,7 +137,7 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 ### 📂 Explorar Unidades por Semana (Contraer / Expandir)
 
 <details>
-<summary><b>🐳 Semana 00: Fundamentos de Docker (9 unidades — Conceptos, 6 Labs y 5 Retos)</b></summary>
+<summary><b>🐳 Semana 00: Fundamentos de Docker (8 unidades — Conceptos, 6 Labs y 5 Retos)</b></summary>
 
 - **Conceptos:** `unit-10` — Fundamentos de Docker (De Código a Contenedor)
 - **Labs 1–6:** Nginx Alpine (`unit-11`), API Python + `.dockerignore` (`unit-12`), Redes Docker (`unit-13`), Volúmenes (`unit-14`), Registry Harbor (`unit-15`), IA Local con Ollama (`unit-16`)

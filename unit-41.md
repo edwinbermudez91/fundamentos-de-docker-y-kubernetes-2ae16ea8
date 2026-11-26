@@ -7,8 +7,8 @@ name: modulo-03-lab-01-service-clusterip
 
 createdAt: 2026-11-17
 updatedAt: 2026-11-19
-challenges:
-  docker-101-container-find-ip-address: {}
+playgrounds:
+  k3s: {}
 ---
 
 # 🤵 Laboratorio 1: Service `ClusterIP` Interno y `EndpointSlices`
@@ -23,6 +23,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🌐 Semana 03 • Lab 1: Service ClusterIP Interno y EndpointSlices](__static__/unit-41-diagrama.svg)
+
 
 ## 📦 Paso 0: Prepara el repositorio
 ```bash

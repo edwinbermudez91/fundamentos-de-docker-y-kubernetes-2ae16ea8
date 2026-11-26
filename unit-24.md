@@ -23,6 +23,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🌱 Semana 01 • Lab 3: Recursos (Requests/Limits) y Variables de Entorno](__static__/unit-24-diagrama.svg)
+
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio del Taller:** [Fundamentos-Kubernetes / semana-01-arquitectura/1.ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura/1.ejemplos)

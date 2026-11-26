@@ -7,8 +7,8 @@ name: modulo-03-lab-06-canary-service
 
 createdAt: 2026-11-17
 updatedAt: 2026-11-19
-challenges:
-  docker-networking-isolate-preview-deployments: {}
+playgrounds:
+  k3s: {}
 ---
 
 # 🐤 Laboratorio 6: Canary Deployment con solo `Service` (`75% v1` / `25% v2`)
@@ -23,6 +23,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🌐 Semana 03 • Lab 6: Canary Deployment con solo Service (75% / 25%)](__static__/unit-46-diagrama.svg)
+
 
 ## 📦 Paso 0: Asegúrate de estar en la raíz del repositorio
 ```bash

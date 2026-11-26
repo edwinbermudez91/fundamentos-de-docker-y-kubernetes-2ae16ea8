@@ -23,6 +23,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🌐 Semana 03 • Conceptos: Services, EndpointSlices, CoreDNS y Cilium Gateway API](__static__/unit-40-diagrama.svg)
+
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio Oficial:** [Fundamentos-Kubernetes en GitHub](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway)

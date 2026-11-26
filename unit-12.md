@@ -24,6 +24,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![🐳 Semana 00 • Lab 2: API REST en Python y Variables de Entorno](__static__/unit-12-diagrama.svg)
+
+
 * **Repositorio del Taller:** [Fundamentos-Kubernetes / semana-00-fundamentos-docker](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-00-fundamentos-docker)
 * **Comunidad:** [Cloud Native Medellín (CNCF Chapter)](https://community.cncf.io/cloud-native-medellin/)
 

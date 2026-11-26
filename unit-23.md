@@ -23,6 +23,11 @@ Revisa este tutorial oficial en iximiuz Labs para marcar esta sección en verde:
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🌱 Semana 01 • Lab 2: Pod Multi-Contenedor (Patrón Sidecar)](__static__/unit-23-diagrama.svg)
+
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio del Taller:** [Fundamentos-Kubernetes / semana-01-arquitectura/1.ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura/1.ejemplos)

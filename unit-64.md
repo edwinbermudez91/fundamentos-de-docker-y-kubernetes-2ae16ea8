@@ -22,6 +22,11 @@ playgrounds:
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![🛡️ Semana 05 • Retos: Los 4 Retos Rotos de Seguridad (+40 XP)](__static__/unit-64-diagrama.svg)
+
+
 Reproduce, diagnostica (`kubectl describe`, `kubectl logs`, `kubectl auth can-i`) y repara los **4 manifiestos rotos** en [`semana-05-operacion-seguridad/2.reto-roto/`](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-05-operacion-seguridad/2.reto-roto):
 
 | # | Archivo | Síntoma |

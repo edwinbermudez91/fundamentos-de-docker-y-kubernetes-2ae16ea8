@@ -22,6 +22,11 @@ playgrounds:
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![🛡️ Semana 05 • Labs 3 y 4: ResourceQuota, LimitRange y SecurityContext](__static__/unit-62-diagrama.svg)
+
+
 ## 🏢 Lab 3: `Namespace`, `ResourceQuota` y `LimitRange`
 ```bash
 cd Fundamentos-Kubernetes

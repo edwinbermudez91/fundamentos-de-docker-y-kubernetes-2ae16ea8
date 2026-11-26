@@ -22,6 +22,11 @@ playgrounds:
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![🛡️ Semana 05 • Labs 5 y 6: RBAC y NetworkPolicy](__static__/unit-63-diagrama.svg)
+
+
 ## 🪪 Lab 5: Control de Acceso `RBAC` (`ServiceAccount` + `Role` + `RoleBinding`)
 ```bash
 cd Fundamentos-Kubernetes

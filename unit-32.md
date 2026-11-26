@@ -7,8 +7,8 @@ name: modulo-02-lab-02-rolling-update-rollback
 
 createdAt: 2026-11-15
 updatedAt: 2026-11-19
-challenges:
-  docker-101-connect-multi-container-app: {}
+playgrounds:
+  k3s: {}
 ---
 
 # 🔄 Laboratorio 2: Rolling Update Cero Caídas y Rollback
@@ -23,6 +23,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🔄 Semana 02 • Lab 2: Rolling Update Cero Caídas y Rollback en 3 Segundos](__static__/unit-32-diagrama.svg)
+
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio del Taller:** [Fundamentos-Kubernetes / semana-02-deployments/1.ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-02-deployments/1.ejemplos)

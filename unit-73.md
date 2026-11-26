@@ -22,6 +22,11 @@ playgrounds:
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![⚓ Semana 06 • Retos: Los 6 Retos Rotos de Helm (+60 XP)](__static__/unit-73-diagrama.svg)
+
+
 Reproduce, diagnostica (`helm lint`, `helm template`, `helm test`) y repara los **6 retos** en [`semana-06-helm/2.reto-roto/`](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-06-helm/2.reto-roto):
 
 | # | Carpeta | Síntoma / Objetivo |

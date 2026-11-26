@@ -22,6 +22,11 @@ playgrounds:
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![⚓ Semana 06 • Labs 3, 4 y 5: Lint, Dev/Prod, Upgrade/Rollback y Test](__static__/unit-72-diagrama.svg)
+
+
 ## 🔍 Lab 3: `helm lint`, `helm template` y Despliegue por Entornos (`dev` vs `prod`)
 ```bash
 cd Fundamentos-Kubernetes

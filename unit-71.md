@@ -22,6 +22,11 @@ playgrounds:
 
 ---
 
+### 🗺️ Diagrama Visual
+
+![⚓ Semana 06 • Labs 1 y 2: Repositorios Públicos y kubecafe-chart](__static__/unit-71-diagrama.svg)
+
+
 ## 📦 Lab 1: Repositorios y Charts Públicos
 ```bash
 helm repo add bitnami https://charts.bitnami.com/bitnami

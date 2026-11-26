@@ -7,8 +7,8 @@ name: modulo-03-lab-05-frontend-backend
 
 createdAt: 2026-11-17
 updatedAt: 2026-11-19
-challenges:
-  docker-networking-connect-container-to-two-networks: {}
+playgrounds:
+  k3s: {}
 ---
 
 # 🔗 Laboratorio 5 (Integrador): Frontend (`NodePort`) ➔ Backend (`ClusterIP` + FQDN)
@@ -23,6 +23,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ::
 
 ---
+
+### 🗺️ Diagrama Visual
+
+![🌐 Semana 03 • Lab 5: Integrador Frontend (NodePort) ➔ Backend (ClusterIP)](__static__/unit-45-diagrama.svg)
+
 
 ## 📦 Paso 0: Asegúrate de estar en la raíz del repositorio
 ```bash
