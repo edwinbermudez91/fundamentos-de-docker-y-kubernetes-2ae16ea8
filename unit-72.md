@@ -80,3 +80,10 @@ helm history kubecafe-dev
 helm test kubecafe-dev --logs
 ```
 > 💡 **Respuesta esperada:** `Phase: Succeeded` junto al HTML de respuesta de Nginx.
+
+---
+
+### 🧹 Limpieza de los Ejemplos
+```bash
+helm uninstall kubecafe-dev kubecafe-prod || true
+```

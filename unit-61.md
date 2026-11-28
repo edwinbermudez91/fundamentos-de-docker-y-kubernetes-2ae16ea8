@@ -58,3 +58,11 @@ kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 kubectl top pod -l app=oom-demo
 ```
 > 💡 **Respuesta esperada:** en `Last State` verás **`Reason: OOMKilled`** y **`Exit Code: 137`** al superar `limits.memory: 32Mi`.
+
+---
+
+### 🧹 Limpieza de los Ejemplos
+```bash
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/01-probes-salud-startup-liveness-readiness.yaml --ignore-not-found
+```

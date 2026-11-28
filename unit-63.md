@@ -61,3 +61,11 @@ kubectl exec app-autorizada -- wget -qO- --timeout=2 http://bd-secreta-svc
 kubectl exec app-intrusa -- wget -qO- --timeout=2 http://bd-secreta-svc || echo "Bloqueada por NetworkPolicy"
 ```
 > 💡 **Respuesta esperada:** `app-autorizada` recibe respuesta HTTP `200`, mientras `app-intrusa` expira por timeout al estar bloqueada por la `NetworkPolicy`.
+
+---
+
+### 🧹 Limpieza de los Ejemplos
+```bash
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06-networkpolicy-aislamiento.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/05-rbac-serviceaccount-role.yaml --ignore-not-found
+```

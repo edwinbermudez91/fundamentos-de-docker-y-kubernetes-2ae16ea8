@@ -47,3 +47,11 @@ kubectl exec pod-endurecido -- id
 kubectl exec pod-endurecido -- touch /etc/prueba.txt || echo "Bloqueado por readOnlyRootFilesystem"
 ```
 > 💡 **Respuesta esperada:** `id` muestra `uid=10001 gid=10001` (nunca `root`) y `touch /etc/prueba.txt` falla con `Read-only file system`.
+
+---
+
+### 🧹 Limpieza de los Ejemplos
+```bash
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/04-security-context-nonroot.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/03-namespace-resourcequota-limitrange.yaml --ignore-not-found
+```

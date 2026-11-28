@@ -49,3 +49,10 @@ helm create /tmp/mi-primer-chart
 - **`Chart.yaml`**: metadatos y versión SemVer (`version: 0.1.0`).
 - **`values.yaml`**: valores por defecto (réplicas, imagen, puerto, recursos).
 - **`templates/`**: plantillas Go (`{{ .Values.replicaCount }}`), `NOTES.txt` y `tests/`.
+
+---
+
+### 🧹 Limpieza de los Ejemplos
+```bash
+rm -rf /tmp/mi-primer-chart
+```
