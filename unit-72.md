@@ -46,7 +46,7 @@ helm lint semana-06-helm/1.ejemplos/kubecafe-chart
 # 2. Renderizar los manifiestos sin aplicarlos al clúster
 helm template kubecafe-dev semana-06-helm/1.ejemplos/kubecafe-chart
 
-# 3. Instalar DEV (values.yaml) y PROD (-f values-prod.yaml con NodePort 30086)
+# 3. Instalar DEV (values.yaml) y PROD (-f values-prod.yaml con NodePort 30087)
 helm install kubecafe-dev semana-06-helm/1.ejemplos/kubecafe-chart
 helm install kubecafe-prod semana-06-helm/1.ejemplos/kubecafe-chart \
   -f semana-06-helm/1.ejemplos/kubecafe-chart/values-prod.yaml
