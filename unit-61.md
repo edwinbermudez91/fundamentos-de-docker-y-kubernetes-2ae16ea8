@@ -37,17 +37,20 @@ playgrounds:
 
 ```bash
 cd Fundamentos-Kubernetes
-# Paso 1: Despliega la cafetera con sondas y verifica el EndpointSlice
+# Paso 1: Despliega la cafetera y compara la IP del Pod (-o wide) con el EndpointSlice
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/01-probes-salud-startup-liveness-readiness.yaml
 kubectl wait --for=condition=ready pod -l app=cafetera-probes --timeout=90s
 kubectl describe pod -l app=cafetera-probes | grep -E "Startup|Liveness|Readiness"
+kubectl get pods -l app=cafetera-probes -o wide
 kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
+kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=cafetera-probes-svc
 
-# Paso 2: Simula que /tmp/ready desaparece (Readiness falla -> sale del EndpointSlice sin reiniciarse)
+# Paso 2: Simula que /tmp/ready desaparece (Readiness falla -> Ready: false sin reiniciar el Pod)
 kubectl exec deployment/cafetera-probes -- rm -f /tmp/ready
 sleep 8
-kubectl get pods -l app=cafetera-probes
+kubectl get pods -l app=cafetera-probes -o wide
 kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
+kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=cafetera-probes-svc
 
 # Recupera el Pod manualmente restaurando /tmp/ready (en producción se usan replicas >= 2):
 kubectl exec deployment/cafetera-probes -- touch /tmp/ready
@@ -56,13 +59,13 @@ kubectl get pods -l app=cafetera-probes
 # Paso 3: Simula fallo de Liveness (httpGet / devuelve 404 -> Kubernetes reinicia el contenedor automáticamente)
 kubectl exec deployment/cafetera-probes -- rm -f /usr/share/nginx/html/index.html
 sleep 20
-kubectl get pods -l app=cafetera-probes
+kubectl get pods -l app=cafetera-probes -o wide
 kubectl describe pod -l app=cafetera-probes | tail -n 10
-kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
+kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=cafetera-probes-svc
 ```
 > 💡 **Respuesta esperada:**
-> - Con `Readiness`, el Pod pasa a `0/1 Running` (`RESTARTS: 0`) y su IP desaparece del `EndpointSlice` (`<unset>`, con `replicas: 1` el servicio queda sin backend hasta restaurar `/tmp/ready`).
-> - Con `Liveness`, verás `Liveness probe failed: HTTP probe failed with statuscode: 404`, el Pod se reinicia solo (`RESTARTS: 1`) y vuelve a **`1/1 Running`** con su IP restaurada en el `EndpointSlice`.
+> - Con `Readiness`, el Pod pasa a `0/1 Running` (`RESTARTS: 0`). En `kubectl get endpointslices` la IP **sigue visible**, pero en `kubectl describe endpointslices.discovery.k8s.io` verás **`Conditions: Ready: false, Serving: false`** (por eso deja de recibir tráfico).
+> - Con `Liveness`, verás `Liveness probe failed: HTTP probe failed with statuscode: 404`, el Pod se reinicia solo (`RESTARTS: 1`) y vuelve a **`1/1 Running`** con **`Ready: true`** en el `EndpointSlice`.
 
 ---
 
