@@ -77,13 +77,14 @@ kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=c
 ### 🧩 ¿Qué es cada ítem en `02-recursos-limits-oomkilled.yaml`?
 - **`resources.requests` (`cpu: "50m"`, `memory: "16Mi"`):** mínimo garantizado que el *Scheduler* reserva en el nodo para agendar el Pod.
 - **`resources.limits` (`cpu: "200m"`, `memory: "32Mi"`):** techo máximo permitido. Si supera CPU sufre *throttling*; si supera `32Mi` de RAM, el kernel Linux lo mata con **`OOMKilled`** (`Exit Code 137`).
-- **Script `stress-mem`:** consume `5 MiB` por segundo hasta rebasar el límite de `32Mi`.
+- **Script `stress-mem`:** espera `20s` iniciales (para que `metrics-server` registre el Pod) y luego asigna `2 MiB` cada `4s` hasta rebasar `32Mi`, provocando **`OOMKilled`** (`Exit Code 137`).
 
 ```bash
-# Paso 1: Aplica el Deployment y observa en vivo cómo pasa a OOMKilled / CrashLoopBackOff
+# Paso 1: Aplica el Deployment y observa en vivo cómo sube la RAM hasta OOMKilled
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml
 kubectl get pods -l app=oom-demo -w
-# Presiona Ctrl+C al ver el reinicio y revisa la causa raíz:
+# (Opcional en otra terminal si tienes metrics-server: while true; do kubectl top pod -l app=oom-demo; sleep 5; done)
+# Presiona Ctrl+C al ver OOMKilled / CrashLoopBackOff y revisa la causa raíz:
 kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 ```
 > 💡 **Respuesta esperada:** en `Last State` verás **`Reason: OOMKilled`** y **`Exit Code: 137`** al superar `limits.memory: 32Mi`.
