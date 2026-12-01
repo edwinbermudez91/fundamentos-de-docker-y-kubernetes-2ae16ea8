@@ -202,7 +202,7 @@ Aprende a operar aplicaciones en entornos de producción reales con resiliencia,
 * **Laboratorios Prácticos:**
   * Sondas `Startup`, `Readiness` y `Liveness` en Deployment.
   * Prueba de estrés de memoria (`OOMKilled` Exit Code 137) y `ResourceQuota` + `LimitRange`.
-  * Endurecimiento con `SecurityContext`, `RBAC` (`ServiceAccount` + `Role`) y `NetworkPolicy` con Cilium.
+  * Endurecimiento con `SecurityContext`, `RBAC` (`ServiceAccount` + `Role`) y `NetworkPolicy` nativa de Kubernetes (`networking.k8s.io/v1`).
 * **Los 4 Retos Rotos de la Semana 05 (+40 XP):**
   * `01-liveness-probe-ruta-rota.yaml`, `02-pod-oomkilled-limite-bajo.yaml`, `03-security-context-root-bloqueado.yaml` y `04-rbac-permisos-insuficientes.yaml`.
 

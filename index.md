@@ -132,8 +132,8 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 | **01** | **🌱 Semana 01: Arquitectura K8s y Pods** | Control Plane vs Nodos, `kubectl`, manifiestos YAML, Pods multicontenedor y Headlamp. | 🟢 Activo |
 | **02** | **🔄 Semana 02: Deployments y Autorreparación** | ReplicaSets, Deployments, *Rolling Updates*, *Rollbacks*, *Self-healing* y Probes. | 🟢 Disponible |
 | **03** | **🌐 Semana 03: Redes en Kubernetes** | `ClusterIP`, `NodePort`, `LoadBalancer` (Cilium L2), `CoreDNS`, **Gateway API** y **AI Gateway**. | 🟢 Disponible |
-| **04** | **💾 Semana 04: Configuración y Almacenamiento** | `ConfigMaps`, `Secrets`, `emptyDir` vs `hostPath`, `PV/PVC`, `StorageClass`, `StatefulSet` (MySQL) + `Headless Service` y **5 Retos Rotos**. | 🔥 En curso |
-| **05** | **🛡️ Semana 05: Operación y Seguridad** | `Startup/Liveness/Readiness Probes`, `OOMKilled`, `ResourceQuota`, `SecurityContext`, `RBAC` y `NetworkPolicy`. | 🟢 Disponible |
+| **04** | **💾 Semana 04: Configuración y Almacenamiento** | `ConfigMaps`, `Secrets`, `emptyDir` vs `hostPath`, `PV/PVC`, `StorageClass`, `StatefulSet` (MySQL) + `Headless Service` y **5 Retos Rotos**. | 🟢 Disponible |
+| **05** | **🛡️ Semana 05: Operación y Seguridad** | `Startup/Liveness/Readiness Probes`, `OOMKilled`, `ResourceQuota`, `SecurityContext`, `RBAC` y `NetworkPolicy` nativa. | 🔥 En curso |
 | **06** | **⚓ Semana 06: Empaquetado con Helm** | `Helm Charts`, `values.yaml`, Go templates, `lint`/`template`, `upgrade`/`rollback`, `helm test` y **6 Retos**. | 🟢 Disponible |
 
 ### 📂 Explorar Unidades por Semana (Contraer / Expandir)
@@ -174,8 +174,8 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 
 </details>
 
-<details open>
-<summary><b>💾 Semana 04: Configuración y Almacenamiento (8 unidades — Conceptos, 8 Labs y 5 Retos) — 🔥 En curso</b></summary>
+<details>
+<summary><b>💾 Semana 04: Configuración y Almacenamiento (8 unidades — Conceptos, 8 Labs y 5 Retos)</b></summary>
 
 - **Conceptos:** `unit-50` — [Guía Semana 04](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-04-configuracion-almacenamiento)
 - **Labs 1–2:** [01-configmap-variables-entorno.yaml](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/1.ejemplos/01-configmap-variables-entorno.yaml) y [02-configmap-volumen-archivo.yaml](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/1.ejemplos/02-configmap-volumen-archivo.yaml) (`unit-51`)
@@ -188,8 +188,8 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 
 </details>
 
-<details>
-<summary><b>🛡️ Semana 05: Operación, Seguridad y RBAC (5 unidades — Conceptos, 6 Labs y 4 Retos)</b></summary>
+<details open>
+<summary><b>🛡️ Semana 05: Operación, Seguridad y RBAC (5 unidades — Conceptos, 6 Labs y 4 Retos) — 🔥 En curso</b></summary>
 
 - **Conceptos:** `unit-60` — [Guía Semana 05](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-05-operacion-seguridad)
 - **Labs 1–2:** [Probes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/1.ejemplos/01-probes-salud-startup-liveness-readiness.yaml) y [OOMKilled](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml) (`unit-61`)
