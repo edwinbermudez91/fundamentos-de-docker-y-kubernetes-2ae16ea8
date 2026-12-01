@@ -28,25 +28,49 @@ playgrounds:
 
 
 ## 🏢 Lab 3: `Namespace`, `ResourceQuota` y `LimitRange`
+
+### 🧩 ¿Qué es cada ítem en `03-namespace-resourcequota-limitrange.yaml`?
+- **`Namespace: kubecafe-sucursal`:** frontera lógica para aislar recursos por equipo o sucursal.
+- **`ResourceQuota: cuota-sucursal`:** presupuesto máximo del Namespace (`pods: "4"`, `requests.cpu: "500m"`, `requests.memory: "256Mi"`, `limits.cpu: "1"`, `limits.memory: "512Mi"`).
+- **`LimitRange: limites-defecto-sucursal`:** inyecta automáticamente **`defaultRequest`** (`50m` CPU / `64Mi` RAM) y **`default`** (`150m` CPU / `128Mi` RAM) en todo contenedor que no declare `resources`.
+- **`Pod: barista-con-limites`:** Pod creado sin `resources` para comprobar la inyección automática del `LimitRange`.
+
 ```bash
 cd Fundamentos-Kubernetes
+# Paso 1: Aplica el Namespace, las cuotas y el Pod
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03-namespace-resourcequota-limitrange.yaml
+kubectl wait --for=condition=ready pod/barista-con-limites -n kubecafe-sucursal --timeout=60s
+
+# Paso 2: Revisa el consumo acumulado y los límites inyectados
 kubectl get quota,limitrange -n kubecafe-sucursal
 kubectl describe resourcequota cuota-sucursal -n kubecafe-sucursal
 kubectl describe pod barista-con-limites -n kubecafe-sucursal | grep -A 6 "Limits"
 ```
-> 💡 **Respuesta esperada:** el `LimitRange` inyecta `requests`/`limits` por defecto automáticamente y el `ResourceQuota` contabiliza el consumo del namespace.
+> 💡 **Respuesta esperada:** el `LimitRange` inyecta `Limits: cpu 150m, memory 128Mi` y `Requests: cpu 50m, memory 64Mi` automáticamente, y el `ResourceQuota` contabiliza `pods: 1 / 4` en el namespace.
 
 ---
 
 ## 🛡️ Lab 4: Endurecimiento de Contenedor (`SecurityContext`)
+
+### 🧩 ¿Qué es cada ítem en `04-security-context-nonroot.yaml`?
+- **`runAsNonRoot: true` + `runAsUser: 10001` + `runAsGroup: 10001`:** impide que el contenedor corra como `root` (`UID 0`).
+- **`seccompProfile.type: RuntimeDefault`:** activa el filtro estándar de *syscalls* del runtime.
+- **`allowPrivilegeEscalation: false`:** bloquea que un proceso escale privilegios (ej. binarios `setuid`).
+- **`readOnlyRootFilesystem: true`:** monta `/`, `/etc`, `/usr` en **solo lectura** para impedir alteraciones en disco.
+- **`capabilities.drop: ["ALL"]`:** elimina todas las *Linux Capabilities* extra del contenedor.
+- **`volumeMounts: /tmp` (`emptyDir: {}`):** carpeta temporal escribible únicamente en `/tmp`.
+
 ```bash
+# Paso 1: Despliega el Pod endurecido y comprueba su usuario (no-root)
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/04-security-context-nonroot.yaml
 kubectl wait --for=condition=ready pod/pod-endurecido --timeout=60s
 kubectl exec pod-endurecido -- id
+
+# Paso 2: Comprueba rootfs de solo lectura vs /tmp escribible
 kubectl exec pod-endurecido -- touch /etc/prueba.txt || echo "Bloqueado por readOnlyRootFilesystem"
+kubectl exec pod-endurecido -- touch /tmp/ok.txt && kubectl exec pod-endurecido -- ls -l /tmp/ok.txt
 ```
-> 💡 **Respuesta esperada:** `id` muestra `uid=10001 gid=10001` (nunca `root`) y `touch /etc/prueba.txt` falla con `Read-only file system`.
+> 💡 **Respuesta esperada:** `id` muestra `uid=10001 gid=10001` (nunca `root`), `touch /etc/prueba.txt` falla con `Read-only file system` y `touch /tmp/ok.txt` funciona.
 
 ---
 

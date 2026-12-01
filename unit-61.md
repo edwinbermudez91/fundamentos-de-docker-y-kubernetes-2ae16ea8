@@ -28,36 +28,69 @@ playgrounds:
 
 
 ## 🌡️ Lab 1: Sondas de Salud (`Startup`, `Readiness` y `Liveness`)
-- **`startupProbe`**: espera a que la app termine de arrancar antes de activar las demás sondas.
-- **`readinessProbe`**: saca el Pod de los `Endpoints` del `Service` si falla (sin reiniciarlo).
-- **`livenessProbe`**: reinicia el contenedor si queda colgado.
+
+### 🧩 ¿Qué es cada ítem en `01-probes-salud-startup-liveness-readiness.yaml`?
+- **`startupProbe` (`exec: cat /tmp/ready`):** protege aplicaciones lentas al arrancar. Mientras no pase, Kubernetes **no ejecuta** ni `readinessProbe` ni `livenessProbe` (`failureThreshold: 10`, `periodSeconds: 2`).
+- **`readinessProbe` (`exec: cat /tmp/ready`):** decide si el Pod puede recibir tráfico del `Service`. Si falla `2` veces (`periodSeconds: 4`), Kubernetes **quita su IP del `EndpointSlice`** sin reiniciar el contenedor *(nota: `EndpointSlice` de `discovery.k8s.io/v1` reemplaza al antiguo `Endpoints`, deprecado desde Kubernetes v1.33+)*.
+- **`livenessProbe` (`httpGet / :80`):** vigila si el proceso sigue sano por HTTP. Si falla `3` veces (`periodSeconds: 5`), Kubernetes **mata y reinicia** el contenedor.
+- **`cafetera-probes-svc` (`ClusterIP`):** el `Service` que balancea tráfico hacia los Pods `app=cafetera-probes` que estén `Ready`.
 
 ```bash
 cd Fundamentos-Kubernetes
+# Paso 1: Despliega la cafetera con sondas y verifica el EndpointSlice
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/01-probes-salud-startup-liveness-readiness.yaml
 kubectl wait --for=condition=ready pod -l app=cafetera-probes --timeout=90s
 kubectl describe pod -l app=cafetera-probes | grep -E "Startup|Liveness|Readiness"
-kubectl get endpoints cafetera-probes-svc
+kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
 
-# Simula que /tmp/ready desaparece (Readiness falla -> sale de Endpoints sin reiniciarse):
+# Paso 2: Simula que /tmp/ready desaparece (Readiness falla -> sale del EndpointSlice sin reiniciarse)
 kubectl exec deployment/cafetera-probes -- rm -f /tmp/ready
 sleep 8
 kubectl get pods -l app=cafetera-probes
-kubectl get endpoints cafetera-probes-svc
+kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
+
+# Recupera el Pod manualmente restaurando /tmp/ready (en producción se usan replicas >= 2):
+kubectl exec deployment/cafetera-probes -- touch /tmp/ready
+kubectl get pods -l app=cafetera-probes
+
+# Paso 3: Simula fallo de Liveness (httpGet / devuelve 404 -> Kubernetes reinicia el contenedor automáticamente)
+kubectl exec deployment/cafetera-probes -- rm -f /usr/share/nginx/html/index.html
+sleep 20
+kubectl get pods -l app=cafetera-probes
+kubectl describe pod -l app=cafetera-probes | tail -n 10
+kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
 ```
-> 💡 **Respuesta esperada:** el Pod pasa a `0/1 Running` (sin reinicios) y su IP desaparece de `Endpoints` hasta restaurar `/tmp/ready`.
+> 💡 **Respuesta esperada:**
+> - Con `Readiness`, el Pod pasa a `0/1 Running` (`RESTARTS: 0`) y su IP desaparece del `EndpointSlice` (`<unset>`, con `replicas: 1` el servicio queda sin backend hasta restaurar `/tmp/ready`).
+> - Con `Liveness`, verás `Liveness probe failed: HTTP probe failed with statuscode: 404`, el Pod se reinicia solo (`RESTARTS: 1`) y vuelve a **`1/1 Running`** con su IP restaurada en el `EndpointSlice`.
 
 ---
 
 ## ⚡ Lab 2: `requests`, `limits` y Simulación de `OOMKilled` (`Exit Code 137`)
+
+### 🧩 ¿Qué es cada ítem en `02-recursos-limits-oomkilled.yaml`?
+- **`resources.requests` (`cpu: "50m"`, `memory: "16Mi"`):** mínimo garantizado que el *Scheduler* reserva en el nodo para agendar el Pod.
+- **`resources.limits` (`cpu: "200m"`, `memory: "32Mi"`):** techo máximo permitido. Si supera CPU sufre *throttling*; si supera `32Mi` de RAM, el kernel Linux lo mata con **`OOMKilled`** (`Exit Code 137`).
+- **Script `stress-mem`:** consume `5 MiB` por segundo hasta rebasar el límite de `32Mi`.
+
 ```bash
+# Paso 1: Aplica el Deployment y observa en vivo cómo pasa a OOMKilled / CrashLoopBackOff
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml
 kubectl get pods -l app=oom-demo -w
 # Presiona Ctrl+C al ver el reinicio y revisa la causa raíz:
 kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
-kubectl top pod -l app=oom-demo
 ```
 > 💡 **Respuesta esperada:** en `Last State` verás **`Reason: OOMKilled`** y **`Exit Code: 137`** al superar `limits.memory: 32Mi`.
+>
+> ⚠️ **¿Quieres usar `kubectl top pod` y te sale `error: Metrics API not available`?**  
+> Instala `metrics-server` en Kind con `--kubelet-insecure-tls` (o revisa el evento sin él con `kubectl get events | grep -i oom`):
+> ```bash
+> kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+> kubectl patch deployment metrics-server -n kube-system --type='json' \
+>   -p='[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--kubelet-insecure-tls"}]'
+> kubectl wait --for=condition=Available deployment/metrics-server -n kube-system --timeout=90s
+> kubectl top pod -l app=oom-demo
+> ```
 
 ---
 
