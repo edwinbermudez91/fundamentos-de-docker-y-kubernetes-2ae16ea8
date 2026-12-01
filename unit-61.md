@@ -45,6 +45,9 @@ kubectl get pods -l app=cafetera-probes -o wide
 kubectl get endpointslices -l kubernetes.io/service-name=cafetera-probes-svc
 kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=cafetera-probes-svc
 
+# (Opcional en otra terminal) Deja tráfico curl continuo para ver en vivo 200 -> SIN SERVICIO -> 200:
+# kubectl run cliente-curl --rm -i --tty --restart=Never --image=curlimages/curl -- sh -c 'while true; do curl -s -o /dev/null -w "HTTP %{http_code}\n" --max-time 2 http://cafetera-probes-svc || echo "SIN SERVICIO"; sleep 1; done'
+
 # Paso 2: Simula que /tmp/ready desaparece (Readiness falla -> Ready: false sin reiniciar el Pod)
 kubectl exec deployment/cafetera-probes -- rm -f /tmp/ready
 sleep 8
