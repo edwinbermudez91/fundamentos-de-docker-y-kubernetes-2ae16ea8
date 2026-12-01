@@ -26,6 +26,38 @@ playgrounds:
 
 ![🛡️ Semana 05 • Labs 1 y 2: Sondas de Salud y OOMKilled](__static__/unit-61-diagrama.svg)
 
+---
+
+## 📊 Antes de Empezar: ¿Cómo ver las métricas? — ¿Cuál escoger?
+
+| Opción | Qué instala | ¿Guarda historial tras `OOMKilled`? | ¿Cuál escoger? |
+| :--- | :--- | :---: | :--- |
+| **A · Logs `cgroup` + Headlamp** | **Nada** *(0 RAM extra)* | En logs en vivo | Si prefieres ir directo sin instalar nada extra. |
+| **B · `metrics-server`** | Solo `kubectl top` | **No** *(solo estado vivo)* | Solo para habilitar `kubectl top pods`. |
+| **C · Prometheus + Grafana (NodePort)** | Stack en `monitoring` | **Sí** *(gráfica completa)* | **Recomendado** para ver la curva exacta de RAM en Grafana *(conecta con Lab 09 de `Blindando-Kubernetes`)*. |
+
+### Paso a paso (Opción C — Prometheus + Grafana en NodePort `30300`)
+```bash
+# Paso 1: Agregar repo Helm
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+
+# Paso 2: Instalar Prometheus + Grafana expuesto por NodePort 30300
+helm upgrade --install kube-prometheus prometheus-community/kube-prometheus-stack \
+  --namespace monitoring --create-namespace \
+  --set grafana.adminPassword=prom-operator \
+  --set grafana.service.type=NodePort \
+  --set grafana.service.nodePort=30300 \
+  --set alertmanager.enabled=false
+
+# Paso 3: Esperar a Grafana y obtener la URL
+kubectl wait --for=condition=Available deployment/kube-prometheus-grafana -n monitoring --timeout=5m
+export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+echo "📊 Grafana: http://$NODE_IP:30300  (usuario: admin | pass: prom-operator)"
+```
+> 📈 **En Grafana:** ve a **Dashboards ➔ Kubernetes / Compute Resources / Pod**, o consulta en **Explore**: `container_memory_working_set_bytes{pod=~"oom-demo.*", container="stress-mem"} / 1024 / 1024`.
+
+---
 
 ## 🌡️ Lab 1: Sondas de Salud (`Startup`, `Readiness` y `Liveness`)
 
