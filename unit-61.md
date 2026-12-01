@@ -77,27 +77,20 @@ kubectl describe endpointslices.discovery.k8s.io -l kubernetes.io/service-name=c
 ### 🧩 ¿Qué es cada ítem en `02-recursos-limits-oomkilled.yaml`?
 - **`resources.requests` (`cpu: "50m"`, `memory: "16Mi"`):** mínimo garantizado que el *Scheduler* reserva en el nodo para agendar el Pod.
 - **`resources.limits` (`cpu: "200m"`, `memory: "32Mi"`):** techo máximo permitido. Si supera CPU sufre *throttling*; si supera `32Mi` de RAM, el kernel Linux lo mata con **`OOMKilled`** (`Exit Code 137`).
-- **Script `stress-mem`:** espera `20s` iniciales (para que `metrics-server` registre el Pod) y luego asigna `2 MiB` cada `4s` hasta rebasar `32Mi`, provocando **`OOMKilled`** (`Exit Code 137`).
+- **Script `stress-mem`:** lee el consumo real desde el `cgroup` (`/sys/fs/cgroup/memory.current`) e imprime la RAM cada `3s` hasta rebasar `32Mi`, provocando **`OOMKilled`** (`Exit Code 137`).
 
 ```bash
-# Paso 1: Aplica el Deployment y observa en vivo cómo sube la RAM hasta OOMKilled
+# Paso 1: Aplica el Deployment y mira subir la RAM real en vivo (también en Headlamp -> Logs)
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml
-kubectl get pods -l app=oom-demo -w
-# (Opcional en otra terminal si tienes metrics-server: while true; do kubectl top pod -l app=oom-demo; sleep 5; done)
-# Presiona Ctrl+C al ver OOMKilled / CrashLoopBackOff y revisa la causa raíz:
+kubectl logs -f deployment/oom-demo
+
+# En otra terminal observa el estado y revisa la causa raíz:
+# kubectl get pods -l app=oom-demo -w
 kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 ```
-> 💡 **Respuesta esperada:** en `Last State` verás **`Reason: OOMKilled`** y **`Exit Code: 137`** al superar `limits.memory: 32Mi`.
+> 💡 **Respuesta esperada:** en los logs verás subir la RAM hasta ~32 MiB y en `Last State` aparecerá **`Reason: OOMKilled`** y **`Exit Code: 137`**.
 >
-> ⚠️ **¿Quieres usar `kubectl top pod` y te sale `error: Metrics API not available`?**  
-> Instala `metrics-server` en Kind con `--kubelet-insecure-tls` (o revisa el evento sin él con `kubectl get events | grep -i oom`):
-> ```bash
-> kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
-> kubectl patch deployment metrics-server -n kube-system --type='json' \
->   -p='[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--kubelet-insecure-tls"}]'
-> kubectl wait --for=condition=Available deployment/metrics-server -n kube-system --timeout=90s
-> kubectl top pod -l app=oom-demo
-> ```
+> 📊 **Nivel producción (historial de métricas):** `kubectl top` y las gráficas de Headlamp dependen de `metrics-server` (sin historial tras morir el Pod). Para guardar métricas históricas (`container_memory_working_set_bytes`) usa **Prometheus + Grafana** del [**Lab 09 de Blindando-Kubernetes**](https://github.com/edwinbermudez91/blindando-kubernetes/tree/main/09-monitoring-prometheus-grafana).
 
 ---
 
