@@ -217,7 +217,7 @@ A medida que avances en las unidades y envíes tus Pull Requests resolviendo ret
 
 * ⛵ **Marinero (10 XP base):** Te registraste en el muro de tripulantes de `ASISTENTES.md` mediante el [Formulario Visual de Registro](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml).
 * 🧭 **Timonel K8s (2+ Semanas al 100%):** Resolviste y validaste todos los *Retos Rotos* de al menos **2 semanas**.
-* ⚓ **Capitán K8s (6 Semanas al 100%):** Dominas la navegación del clúster, completaste todos los módulos del workshop y el proyecto final.
+* ⚓ **Capitán K8s (7 Semanas al 100%):** Dominas la navegación del clúster, completaste todos los módulos del workshop y el proyecto final.
 
 ---
 
