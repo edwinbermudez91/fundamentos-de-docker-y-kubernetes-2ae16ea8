@@ -72,29 +72,51 @@ kubectl auth can-i --list --as=system:serviceaccount:default:barista-readonly
 
 ---
 
-## 🧱 Lab 6: Aislamiento de Red con `NetworkPolicy`
+## 🧱 Lab 6: Aislamiento de Red con `NetworkPolicy` (3 Ejercicios)
 
-### 🧩 ¿Qué es cada ítem en `06-networkpolicy-aislamiento.yaml`?
-- **`Pod: bd-secreta` (`app=bd-secreta`) + `Service: bd-secreta-svc`:** servicio interno en puerto `80`.
-- **`NetworkPolicy: solo-backend-a-bd`:** firewall L3/L4 que protege solo a `app=bd-secreta` (`policyTypes: ["Ingress"]`) y permite tráfico únicamente desde Pods con `rol=backend` al puerto TCP `80`.
-- **`Pod: app-autorizada` (`rol=backend`) vs `Pod: app-intrusa` (`rol=externo`):** cliente autorizado vs. cliente bloqueado.
+### 🧩 ¿Qué es cada recurso?
+- **`06a-pods-y-servicio.yaml`:** `bd-secreta` (`app=bd-secreta`), `bd-secreta-svc`, `app-autorizada` (`rol=backend`) y `app-intrusa` (`rol=externo`) sin políticas aún.
+- **`06b-netpol-solo-backend.yaml`:** permite `Ingress` al puerto `80` solo desde Pods con `rol=backend` en `default`.
+- **`06c-netpol-default-deny.yaml`:** política *Zero Trust* (`podSelector: {}`) que bloquea todo `Ingress` hasta que otra política lo habilite.
+- **`06d-ns-externo-y-politica.yaml`:** `Namespace: kubecafe-externo` + `cliente-externo` (`rol=backend`) + `permitir-ns-autorizado` (`namespaceSelector: acceso=autorizado` + `podSelector: rol=backend`).
 
 ```bash
-# Paso 1: Despliega los Pods, el Service y la NetworkPolicy
-kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/06-networkpolicy-aislamiento.yaml
+# Ejercicio 1 (Paso 1): Sin NetworkPolicy ambos clientes conectan (red plana)
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/06a-pods-y-servicio.yaml
 kubectl wait --for=condition=ready pod/bd-secreta pod/app-autorizada pod/app-intrusa --timeout=60s
-kubectl get networkpolicy solo-backend-a-bd
+kubectl exec app-autorizada -- wget -qO- --timeout=2 http://bd-secreta-svc | grep title
+kubectl exec app-intrusa -- wget -qO- --timeout=2 http://bd-secreta-svc | grep title
 
-# Paso 2: Prueba tráfico permitido vs. bloqueado
-kubectl exec app-autorizada -- wget -qO- --timeout=2 http://bd-secreta-svc
+# Ejercicio 1 (Paso 2): Aplica solo-backend-a-bd -> app-autorizada conecta, app-intrusa expira
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/06b-netpol-solo-backend.yaml
+kubectl describe networkpolicy solo-backend-a-bd
+kubectl exec app-autorizada -- wget -qO- --timeout=2 http://bd-secreta-svc | grep title
 kubectl exec app-intrusa -- wget -qO- --timeout=2 http://bd-secreta-svc || echo "Bloqueada por NetworkPolicy"
+
+# Ejercicio 2: Zero Trust (default-deny) + políticas aditivas
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/06c-netpol-default-deny.yaml
+kubectl delete networkpolicy solo-backend-a-bd
+kubectl exec app-autorizada -- wget -qO- --timeout=2 http://bd-secreta-svc || echo "Todo bloqueado"
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/06b-netpol-solo-backend.yaml
+kubectl exec app-autorizada -- wget -qO- --timeout=2 http://bd-secreta-svc | grep title
+
+# Ejercicio 3: Aislamiento entre Namespaces (namespaceSelector)
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/06d-ns-externo-y-politica.yaml
+kubectl wait --for=condition=ready pod/cliente-externo -n kubecafe-externo --timeout=60s
+kubectl exec -n kubecafe-externo cliente-externo -- wget -qO- --timeout=2 http://bd-secreta-svc.default.svc.cluster.local || echo "Namespace no autorizado"
+kubectl label namespace kubecafe-externo acceso=autorizado
+kubectl exec -n kubecafe-externo cliente-externo -- wget -qO- --timeout=2 http://bd-secreta-svc.default.svc.cluster.local | grep title
 ```
-> 💡 **Respuesta esperada:** `app-autorizada` recibe respuesta HTTP `200`, mientras `app-intrusa` expira por timeout al estar bloqueada por la `NetworkPolicy`.
+> 💡 **Respuesta esperada:** en Ejercicio 1 sin política ambos ven `Welcome to nginx!`; con `solo-backend-a-bd`, solo `app-autorizada` conecta. En Ejercicio 2 `default-deny` bloquea todo hasta sumar `solo-backend-a-bd`. En Ejercicio 3 `cliente-externo` queda bloqueado hasta etiquetar `kubecafe-externo` con `acceso=autorizado`.
 
 ---
 
 ### 🧹 Limpieza de los Ejemplos
 ```bash
-kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06-networkpolicy-aislamiento.yaml --ignore-not-found
+kubectl delete ns kubecafe-externo --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06d-ns-externo-y-politica.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06c-netpol-default-deny.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06b-netpol-solo-backend.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06a-pods-y-servicio.yaml --ignore-not-found
 kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/05-rbac-serviceaccount-role.yaml --ignore-not-found
 ```
