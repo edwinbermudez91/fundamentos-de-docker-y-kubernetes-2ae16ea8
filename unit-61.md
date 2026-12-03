@@ -139,7 +139,14 @@ kubectl logs -f deployment/oom-demo
 # kubectl get pods -l app=oom-demo -w
 kubectl describe pod -l app=oom-demo | grep -A 8 "Last State"
 ```
-> 💡 **Respuesta esperada:** en los logs verás subir la RAM hasta ~32 MiB y en `Last State` aparecerá **`Reason: OOMKilled`** y **`Exit Code: 137`**.
+> 💡 **Respuesta esperada en Logs y `kubectl describe`:**
+> - En `kubectl logs -f` verás subir la RAM cada `3s` (`+2 MiB` por paso) hasta acercarse a **`32 MiB`**, momento en que el kernel mata el proceso de golpe.
+> - En `Last State` aparecerá **`Reason: OOMKilled`** y **`Exit Code: 137`**.
+>
+> 📊 **Comportamiento esperado si usas Grafana (Opción C):**
+> - **Línea naranja (`limits: 32 MiB`) y roja (`requests: 16 MiB`):** muestran el techo máximo y la memoria reservada.
+> - **Línea verde (`stress-mem`) en "diente de sierra":** cada subida seguida de una caída a `~3–4 MiB` es un reinicio tras **`OOMKilled`**. Es normal que el pico visible en Grafana aparezca debajo de `32 MiB` (ej. ~9–25 MiB), porque Prometheus muestrea cada `15–30s` y el Pod muere rápido entre muestras.
+> - **`CPU Usage` y `CPU Throttling`:** se mantienen cerca de `0` y `0%` porque el script solo reserva RAM (falta de CPU frena el proceso; exceso de RAM lo mata con `OOMKilled`).
 >
 > ⚠️ **¿Te salió `error: Metrics API not available` al usar `kubectl top`?**  
 > Instala `metrics-server` en Kind con `--kubelet-insecure-tls`:
