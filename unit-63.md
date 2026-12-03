@@ -45,16 +45,30 @@ challenges:
 
 ```bash
 cd Fundamentos-Kubernetes
-# Paso 1: Crea ServiceAccount, Role y RoleBinding
-kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/05-rbac-serviceaccount-role.yaml
-kubectl get serviceaccount,role,rolebinding | grep -E "barista|lector"
 
-# Paso 2: Simula permisos con kubectl auth can-i
+# Paso 1: Crea el ServiceAccount (identidad sin permisos aún -> responde "no")
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/05a-serviceaccount.yaml
+kubectl get serviceaccount barista-readonly
 kubectl auth can-i get pods --as=system:serviceaccount:default:barista-readonly
+
+# Paso 2: Crea el Role (define get/list/watch sobre pods; sigue en "no" sin RoleBinding)
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/05b-role.yaml
+kubectl describe role lector-pods-role
+kubectl auth can-i get pods --as=system:serviceaccount:default:barista-readonly
+
+# Paso 3: Crea el RoleBinding para conectar ServiceAccount + Role
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/05c-rolebinding.yaml
+kubectl describe rolebinding asignar-lector-pods
+
+# Paso 4: Valida permisos positivos y negativos con kubectl auth can-i
+kubectl auth can-i get pods --as=system:serviceaccount:default:barista-readonly
+kubectl auth can-i list pods --as=system:serviceaccount:default:barista-readonly
 kubectl auth can-i delete pods --as=system:serviceaccount:default:barista-readonly
 kubectl auth can-i get secrets --as=system:serviceaccount:default:barista-readonly
+kubectl auth can-i get pods -n kube-system --as=system:serviceaccount:default:barista-readonly
+kubectl auth can-i --list --as=system:serviceaccount:default:barista-readonly
 ```
-> 💡 **Respuesta esperada:** `get pods` responde **`yes`**; `delete pods` y `get secrets` responden **`no`**.
+> 💡 **Respuesta esperada:** en los Pasos 1 y 2 `can-i get pods` responde **`no`**; tras aplicar el `RoleBinding` (Paso 3), `get pods` y `list pods` en `default` responden **`yes`**, mientras `delete pods`, `get secrets` y `get pods -n kube-system` responden **`no`**.
 
 ---
 
