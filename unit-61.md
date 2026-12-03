@@ -32,9 +32,28 @@ playgrounds:
 
 | Opción | Qué instala | ¿Guarda historial tras `OOMKilled`? | ¿Cuál escoger? |
 | :--- | :--- | :---: | :--- |
-| **A · Logs `cgroup` + Headlamp** | **Nada** *(0 RAM extra)* | En logs en vivo | Si prefieres ir directo sin instalar nada extra. |
-| **B · `metrics-server`** | Solo `kubectl top` | **No** *(solo estado vivo)* | Solo para habilitar `kubectl top pods`. |
+| **A · Logs `cgroup` + [Headlamp](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-01-arquitectura/headlamp.md)** | **Nada** *(0 RAM extra)* | En logs en vivo | Si prefieres ir directo sin instalar nada extra ([ver guía paso a paso de Headlamp](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-01-arquitectura/headlamp.md)). |
+| **B · `metrics-server`** | Solo `kubectl top` | **No** *(solo estado vivo)* | Solo para habilitar `kubectl top pods` y gráficas básicas en Headlamp. |
 | **C · Prometheus + Grafana (NodePort)** | Stack en `monitoring` | **Sí** *(gráfica completa)* | **Recomendado** para ver la curva exacta de RAM en Grafana *(conecta con Lab 09 de `Blindando-Kubernetes`)*. |
+
+### Paso a paso (Opción A — Logs en vivo + Headlamp)
+1. Si aún no tienes **Headlamp** abierto, sigue la [**Guía paso a paso de Headlamp**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-01-arquitectura/headlamp.md) (o la unidad `Lab 0: Preparación del Clúster` de la Semana 01).
+2. En el **Lab 2** aplica el Deployment y observa la RAM en vivo con `kubectl logs -f -l app=oom-demo` y los eventos en Headlamp (**Workloads ➔ Pods ➔ Events**).
+
+### Paso a paso (Opción B — `metrics-server` para `kubectl top` y Headlamp)
+```bash
+# Paso 1: Instalar el manifiesto oficial de metrics-server
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+
+# Paso 2 (Kind / iximiuz / Docker Desktop): permitir certificados autofirmados del kubelet
+kubectl patch deployment metrics-server -n kube-system --type='json' \
+  -p='[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--kubelet-insecure-tls"}]'
+
+# Paso 3: Esperar a que esté disponible y comprobar métricas
+kubectl wait --for=condition=Available deployment/metrics-server -n kube-system --timeout=90s
+kubectl top nodes
+kubectl top pods -A
+```
 
 ### Paso a paso (Opción C — Prometheus + Grafana en NodePort `30300`)
 ```bash
