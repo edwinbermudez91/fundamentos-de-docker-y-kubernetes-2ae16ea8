@@ -37,16 +37,26 @@ playgrounds:
 
 ```bash
 cd Fundamentos-Kubernetes
-# Paso 1: Aplica el Namespace, las cuotas y el Pod
-kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03-namespace-resourcequota-limitrange.yaml
-kubectl wait --for=condition=ready pod/barista-con-limites -n kubecafe-sucursal --timeout=60s
 
-# Paso 2: Revisa el consumo acumulado y los límites inyectados
-kubectl get quota,limitrange -n kubecafe-sucursal
+# Paso 1: Crea el Namespace vacío
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03a-namespace.yaml
+kubectl get namespace kubecafe-sucursal
+
+# Paso 2: Aplica el ResourceQuota y verifica que inicia en Used = 0
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03b-resourcequota.yaml
 kubectl describe resourcequota cuota-sucursal -n kubecafe-sucursal
+
+# Paso 3: Aplica el LimitRange y revisa los valores por defecto (Default Request / Default Limit)
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03c-limitrange.yaml
+kubectl describe limitrange limites-defecto-sucursal -n kubecafe-sucursal
+
+# Paso 4: Despliega el Pod sin resources y valida que se inyectaron y sumaron a la cuota
+kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03d-pod-sin-limites.yaml
+kubectl wait --for=condition=ready pod/barista-con-limites -n kubecafe-sucursal --timeout=60s
 kubectl describe pod barista-con-limites -n kubecafe-sucursal | grep -A 6 "Limits"
+kubectl describe resourcequota cuota-sucursal -n kubecafe-sucursal
 ```
-> 💡 **Respuesta esperada:** el `LimitRange` inyecta `Limits: cpu 150m, memory 128Mi` y `Requests: cpu 50m, memory 64Mi` automáticamente, y el `ResourceQuota` contabiliza `pods: 1 / 4` en el namespace.
+> 💡 **Respuesta esperada:** en el Paso 2 ves `Used: 0`; en el Paso 3 ves los valores por defecto del `LimitRange`; y en el Paso 4 compruebas que `barista-con-limites` recibió `Limits: cpu 150m, memory 128Mi` y `Requests: cpu 50m, memory 64Mi` automáticamente, subiendo la cuota a `pods: 1 / 4`.
 
 ---
 
