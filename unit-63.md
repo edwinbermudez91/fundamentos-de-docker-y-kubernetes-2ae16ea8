@@ -38,7 +38,7 @@ challenges:
 
 ## 🪪 Lab 5: Control de Acceso `RBAC` (`ServiceAccount` + `Role` + `RoleBinding`)
 
-### 🧩 ¿Qué es cada ítem en `05-rbac-serviceaccount-role.yaml`?
+### 🧩 ¿Qué es cada recurso en el Lab 5 (`05a`–`05c`)?
 - **`ServiceAccount: barista-readonly`:** identidad dentro de `default` para autenticar Pods o procesos ante el API Server.
 - **`Role: lector-pods-role`:** define permisos de solo lectura (`verbs: ["get", "list", "watch"]`) únicamente sobre `resources: ["pods"]` (`apiGroups: [""]`).
 - **`RoleBinding: asignar-lector-pods`:** conecta al sujeto (`ServiceAccount: barista-readonly`) con `Role: lector-pods-role`.
@@ -118,5 +118,7 @@ kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06d-ns-externo-y-poli
 kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06c-netpol-default-deny.yaml --ignore-not-found
 kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06b-netpol-solo-backend.yaml --ignore-not-found
 kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/06a-pods-y-servicio.yaml --ignore-not-found
-kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/05-rbac-serviceaccount-role.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/05c-rolebinding.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/05b-role.yaml --ignore-not-found
+kubectl delete -f semana-05-operacion-seguridad/1.ejemplos/05a-serviceaccount.yaml --ignore-not-found
 ```
