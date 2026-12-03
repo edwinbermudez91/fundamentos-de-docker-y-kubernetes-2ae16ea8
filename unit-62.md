@@ -70,17 +70,38 @@ kubectl describe resourcequota cuota-sucursal -n kubecafe-sucursal
 - **`capabilities.drop: ["ALL"]`:** elimina todas las *Linux Capabilities* extra del contenedor.
 - **`volumeMounts: /tmp` (`emptyDir: {}`):** carpeta temporal escribible únicamente en `/tmp`.
 
+### Paso 1: Despliega y comprueba usuario No-Root (`runAsNonRoot: true`, `runAsUser: 10001`, `runAsGroup: 10001`)
 ```bash
-# Paso 1: Despliega el Pod endurecido y comprueba su usuario (no-root)
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/04-security-context-nonroot.yaml
 kubectl wait --for=condition=ready pod/pod-endurecido --timeout=60s
 kubectl exec pod-endurecido -- id
-
-# Paso 2: Comprueba rootfs de solo lectura vs /tmp escribible
-kubectl exec pod-endurecido -- touch /etc/prueba.txt || echo "Bloqueado por readOnlyRootFilesystem"
-kubectl exec pod-endurecido -- touch /tmp/ok.txt && kubectl exec pod-endurecido -- ls -l /tmp/ok.txt
+kubectl exec pod-endurecido -- adduser prueba 2>&1 || echo "Bloqueado: sin privilegios de root"
 ```
-> 💡 **Respuesta esperada:** `id` muestra `uid=10001 gid=10001` (nunca `root`), `touch /etc/prueba.txt` falla con `Read-only file system` y `touch /tmp/ok.txt` funciona.
+> 💡 **Respuesta esperada:** `uid=10001 gid=10001 groups=10001` y `adduser: permission denied` (nunca `root`).
+
+### Paso 2: Prueba `readOnlyRootFilesystem: true` vs `/tmp` escribible (`emptyDir`)
+```bash
+kubectl exec pod-endurecido -- mount | grep -E " on / | on /tmp "
+kubectl exec pod-endurecido -- touch /etc/prueba.txt || echo "Bloqueado por readOnlyRootFilesystem"
+kubectl exec pod-endurecido -- sh -c 'echo hack > /bin/malicioso' 2>&1 || echo "Sistema de archivos protegido"
+kubectl exec pod-endurecido -- sh -c 'echo "dato temporal" > /tmp/ok.txt && cat /tmp/ok.txt && ls -l /tmp/ok.txt'
+```
+> 💡 **Respuesta esperada:** `/` aparece montado como `ro` y `/tmp` como `rw`; `/etc/prueba.txt` y `/bin/malicioso` fallan con `Read-only file system`, mientras `/tmp/ok.txt` se crea con dueño `10001 10001`.
+
+### Paso 3: Comprueba `allowPrivilegeEscalation: false`, `capabilities.drop: ["ALL"]` y `seccompProfile`
+```bash
+kubectl exec pod-endurecido -- grep -E "NoNewPrivs|CapInh|CapPrm|CapEff|Seccomp" /proc/self/status
+kubectl exec pod-endurecido -- ping -c 1 127.0.0.1 2>&1 || echo "Bloqueado por capabilities.drop: ALL"
+```
+> 💡 **Respuesta esperada:** `NoNewPrivs: 1` (`allowPrivilegeEscalation: false`), `CapEff: 0000000000000000` + `ping: permission denied` (`capabilities.drop: ["ALL"]`) y `Seccomp: 2` (`seccompProfile.type: RuntimeDefault`).
+
+### Paso 4: Prueba negativa — Kubernetes bloquea `runAsNonRoot: true` si intenta correr como `UID 0`
+```bash
+kubectl run prueba-root-bloqueado --image=busybox:1.36 --restart=Never \
+  --overrides='{"spec":{"securityContext":{"runAsNonRoot":true,"runAsUser":0}}}' -- sleep 5 2>&1 || true
+kubectl delete pod prueba-root-bloqueado --ignore-not-found
+```
+> 💡 **Respuesta esperada:** Kubernetes rechaza arrancar el Pod con `runAsNonRoot: true` y `runAsUser: 0`.
 
 ---
 
