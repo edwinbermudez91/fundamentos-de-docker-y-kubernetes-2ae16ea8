@@ -93,7 +93,10 @@ kubectl exec pod-endurecido -- sh -c 'echo "dato temporal" > /tmp/ok.txt && cat 
 kubectl exec pod-endurecido -- grep -E "NoNewPrivs|CapInh|CapPrm|CapEff|Seccomp" /proc/self/status
 kubectl exec pod-endurecido -- ping -c 1 127.0.0.1 2>&1 || echo "Bloqueado por capabilities.drop: ALL"
 ```
-> 💡 **Respuesta esperada:** `NoNewPrivs: 1` (`allowPrivilegeEscalation: false`), `CapEff: 0000000000000000` + `ping: permission denied` (`capabilities.drop: ["ALL"]`) y `Seccomp: 2` (`seccompProfile.type: RuntimeDefault`).
+> 💡 **Respuesta esperada:**
+> - `CapInh`, `CapPrm`, `CapEff: 0000000000000000` + `ping: permission denied` ➔ **`capabilities.drop: ["ALL"]`** (0 bits de capacidades heredables/permitidas/efectivas en el kernel; sin `CAP_NET_RAW`).
+> - `NoNewPrivs: 1` ➔ **`allowPrivilegeEscalation: false`** (ni el proceso ni sus hijos pueden ganar privilegios vía `setuid`).
+> - `Seccomp: 2` y `Seccomp_filters: 1` ➔ **`seccompProfile.type: RuntimeDefault`** (`2` = modo filtro activo con 1 perfil de *syscalls* del runtime).
 
 ### Paso 4: Prueba negativa — Kubernetes bloquea `runAsNonRoot: true` si intenta correr como `UID 0`
 ```bash
