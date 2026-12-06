@@ -46,4 +46,11 @@ cp -r semana-06-helm/2.reto-roto/* aportes-comunidad/soluciones-retos/<tu-usuari
 ./scripts/verificar-reto.sh <tu-usuario-github> semana-06
 ```
 
-¡Felicitaciones por completar la travesía con **Cloud Native Medellín**! 🏔️☕
+¡Felicitaciones por completar las 7 semanas con **Cloud Native Medellín**! 🏔️☕
+
+---
+
+### 🚀 Siguiente paso: `🎓 Proyecto Final — KubeCafé Express (+250 XP)`
+Integra **Docker + StatefulSet + NetworkPolicy (`PSS: restricted`) + Helm + Argo CD GitOps** y avanza hacia el rango máximo **🏆 Almirante K8s (`1,000 XP`)**:
+- 👉 [**Guía Completa del Proyecto Final (`proyecto-final/`)**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/proyecto-final)
+- 👉 [**Formulario de Bonus Comunidad (`+250 XP`)**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)

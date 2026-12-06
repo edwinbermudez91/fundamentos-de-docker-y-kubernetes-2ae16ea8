@@ -100,7 +100,7 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 
 ---
 
-## 🗺️ Mapa de Ruta del Programa (Semanas 00–06)
+## 🗺️ Mapa de Ruta del Programa (Semanas 00–06 + Proyecto Final)
 
 ```
 [Semana 00] 🐳 Fundamentos de Docker: De Código a Contenedor
@@ -121,7 +121,10 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 [Semana 05] 🛡️ Salud y Seguridad: Probes, Requests/Limits y RBAC
      │
      ▼
-[Semana 06] 🚀 Helm y Proyecto Final: Empaquetado y graduación como Capitán
+[Semana 06] ⚓ Helm: Empaquetado, Go templates, upgrade/rollback y helm test
+     │
+     ▼
+[Proyecto Final] 🎓 KubeCafé Express: Docker + StatefulSet + NetworkPolicy + Helm + Argo CD (+250 XP)
 ```
 
 ### Tabla de Módulos
@@ -133,8 +136,9 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 | **02** | **🔄 Semana 02: Deployments y Autorreparación** | ReplicaSets, Deployments, *Rolling Updates*, *Rollbacks*, *Self-healing* y Probes. | 🟢 Disponible |
 | **03** | **🌐 Semana 03: Redes en Kubernetes** | `ClusterIP`, `NodePort`, `LoadBalancer` (Cilium L2), `CoreDNS`, **Gateway API** y **AI Gateway**. | 🟢 Disponible |
 | **04** | **💾 Semana 04: Configuración y Almacenamiento** | `ConfigMaps`, `Secrets`, `emptyDir` vs `hostPath`, `PV/PVC`, `StorageClass`, `StatefulSet` (MySQL) + `Headless Service` y **5 Retos Rotos**. | 🟢 Disponible |
-| **05** | **🛡️ Semana 05: Operación y Seguridad** | `Startup/Liveness/Readiness Probes`, `OOMKilled`, `ResourceQuota`, `SecurityContext`, `RBAC` y `NetworkPolicy` nativa. | 🔥 En curso |
+| **05** | **🛡️ Semana 05: Operación y Seguridad** | `Startup/Liveness/Readiness Probes`, `OOMKilled`, `ResourceQuota`, `SecurityContext`, `RBAC` y `NetworkPolicy` nativa. | 🟢 Disponible |
 | **06** | **⚓ Semana 06: Empaquetado con Helm** | `Helm Charts`, `values.yaml`, Go templates, `lint`/`template`, `upgrade`/`rollback`, `helm test` y **6 Retos**. | 🟢 Disponible |
+| **PF** | **🎓 Proyecto Final: KubeCafé Express** | Docker `non-root`, PostgreSQL `StatefulSet`, `NetworkPolicy` Zero Trust, `PSS: restricted`, Helm y **Argo CD GitOps**. | 🔥 Activo |
 
 ### 📂 Explorar Unidades por Semana (Contraer / Expandir)
 
@@ -188,8 +192,8 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 
 </details>
 
-<details open>
-<summary><b>🛡️ Semana 05: Operación, Seguridad y RBAC (5 unidades — Conceptos, 6 Labs y 4 Retos) — 🔥 En curso</b></summary>
+<details>
+<summary><b>🛡️ Semana 05: Operación, Seguridad y RBAC (5 unidades — Conceptos, 6 Labs y 4 Retos) — 🟢 Disponible</b></summary>
 
 - **Conceptos:** `unit-60` — [Guía Semana 05](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-05-operacion-seguridad)
 - **Labs 1–2:** [Probes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/1.ejemplos/01-probes-salud-startup-liveness-readiness.yaml) y [OOMKilled](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/1.ejemplos/02-recursos-limits-oomkilled.yaml) (`unit-61`)
@@ -209,15 +213,26 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 
 </details>
 
+<details open>
+<summary><b>🎓 Proyecto Final: KubeCafé Express — GitOps, StatefulSet &amp; Zero Trust (🔥 Activo — +250 XP · Ruta a 1,000 XP)</b></summary>
+
+- **Guía Completa (6 Misiones):** [Proyecto Final KubeCafé Express](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/proyecto-final)
+- **Bitácora (+50 XP):** [Plantilla Paso a Paso](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/proyecto-final/bitacora.md)
+- **GitOps:** [Guía Argo CD (`NodePort`)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/proyecto-final/gitops/install-argocd.md)
+- **Bonus Comunidad (+250 XP):** [Formulario Visual de Bonus](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)
+
+</details>
+
 ---
 
 ## 🏆 Rangos de Navegación (Gamificación)
 
-A medida que avances en las unidades y envíes tus Pull Requests resolviendo retos o registres tu bitácora semanal en GitHub ([ASISTENTES.md](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/ASISTENTES.md)), sumarás puntos (**+10 XP** registro inicial, **+10 XP** por cada reto roto validado y **+10 XP Bonus** por bitácora semanal) e irás ascendiendo de rango:
+A medida que avances en las unidades y envíes tus Pull Requests resolviendo retos o registres tu bitácora semanal en GitHub ([ASISTENTES.md](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/ASISTENTES.md)), sumarás puntos (**+10 XP** registro inicial, **+10 XP** por cada reto roto validado, **+10 XP Bonus** por bitácora semanal, **+250 XP** por el Proyecto Final y hasta **+350 XP** en bonus de producción/comunidad) e irás ascendiendo de rango:
 
 * ⛵ **Marinero (10 XP base):** Te registraste en el muro de tripulantes de `ASISTENTES.md` mediante el [Formulario Visual de Registro](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml).
 * 🧭 **Timonel K8s (2+ Semanas al 100%):** Resolviste y validaste todos los *Retos Rotos* de al menos **2 semanas**.
-* ⚓ **Capitán K8s (7 Semanas al 100%):** Dominas la navegación del clúster, completaste todos los módulos del workshop y el proyecto final.
+* ⚓ **Capitán K8s (7 Semanas al 100%):** Dominas la navegación del clúster y completaste todos los módulos del workshop (`400 XP` base).
+* 🏆 **Almirante K8s — Élite (7 Semanas + `1,000 XP`):** Completaste las 7 semanas, el Proyecto Final KubeCafé Express (`+250 XP`) y la Ruta Bonus de Producción + Comunidad (`+350 XP` vía [Formulario de Bonus](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)).
 
 ---
 
@@ -244,5 +259,7 @@ Para ejecutar las prácticas de este workshop puedes usar:
 3. Antes de abrir un Pull Request con tus soluciones, valídalas localmente con:
    ```bash
    ./scripts/verificar-reto.sh <tu-usuario-github>
+   # Si entregas el Proyecto Final:
+   ./proyecto-final/scripts/verificar-proyecto-final.sh <tu-usuario-github>
    ```
 4. ¡Abre tu **Pull Request** y el bot de Cloud Native Medellín validará tus retos y actualizará tu portafolio automáticamente!
