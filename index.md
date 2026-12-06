@@ -5,7 +5,7 @@ title: |-
   Fundamentos De Docker y Kubernetes — De Cero a Capitán
 
 description: |-
-  Workshop práctico de 7 módulos (Semanas 00 a 06) desarrollado por la comunidad Cloud Native Medellín: «De Cero a Capitán en Kubernetes». Aprende desde los fundamentos de contenedores con Docker hasta la orquestación avanzada en Kubernetes (Arquitectura, Pods, Deployments, Redes, Almacenamiento, Seguridad y Helm) mediante laboratorios prácticos, la analogía del tinto colombiano y retos reales con errores a solucionar («Retos Rotos»).
+  Workshop práctico de 7 módulos (Semanas 00 a 06) + Proyecto Final «KubeCafé Express» desarrollado por la comunidad Cloud Native Medellín: «De Cero a Capitán en Kubernetes». Aprende desde los fundamentos de contenedores con Docker hasta la orquestación avanzada en Kubernetes (Arquitectura, Pods, Deployments, Redes/Cilium, Almacenamiento, Seguridad PSS restricted, Helm y Argo CD GitOps) mediante laboratorios prácticos, la analogía del tinto colombiano, retos reales («Retos Rotos») y la ruta hasta Almirante K8s (1,000 XP).
 
 workingTitle: De Cero a Capitán en Kubernetes (Cloud Native Medellín)
 note: Training oficial basado en el repositorio https://github.com/edwinbermudez91/Fundamentos-Kubernetes de la comunidad Cloud Native Medellín.
@@ -26,7 +26,7 @@ cover: __static__/cover.png
 ---
 
 # ☸️ De Cero a Capitán en Kubernetes
-### Workshop Práctico de 7 Módulos (Semanas 00–06) — Cloud Native Medellín 🏔️☕
+### Workshop Práctico de 7 Semanas + Proyecto Final KubeCafé Express — Cloud Native Medellín 🏔️☕
 
 ![De Cero a Capitán en Kubernetes — Cloud Native Medellín](__static__/cover.png)
 
