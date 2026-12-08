@@ -234,7 +234,7 @@ En el mundo profesional no aplicamos decenas de archivos YAML sueltos. Utilizamo
 * **Arquitectura Integrada (6 Misiones):**
   * **Misión 1:** Personalización con `preparar-mi-sucursal.sh` (`mi-sucursal.yaml`, `argocd-application.yaml`).
   * **Misión 2:** 3 microservicios endurecidos (`Mostrador` Nginx + `Caja` Python + `Barista` Worker) corriendo como `UID 10001` no-root.
-  * **Misión 3:** Despliegue con Helm + PostgreSQL en `StatefulSet` con `StorageClass` dinámico y `helm test`.
+  * **Misión 3:** **Harbor Registry vía Helm** (persistencia + Trivy + DNS interno `harbor.local:30002`) + despliegue Helm + PostgreSQL en `StatefulSet` con `StorageClass` dinámico y `helm test`.
   * **Misión 4:** Pruebas de fuego CKA/CKAD/CKS (escalado paralelo, caos en `bodega-db-0`, `NetworkPolicy` Zero Trust y `Pod Security Standards: restricted`).
   * **Misión 5:** GitOps con **Argo CD** (`Auto-Sync` y `Self-Heal`) desde tu propio Fork.
   * **Misión 6:** Bitácora paso a paso (`+50 XP`), validador `verificar-proyecto-final.sh` y ruta bonus (`+350 XP`) hasta **`1,000 XP`**.

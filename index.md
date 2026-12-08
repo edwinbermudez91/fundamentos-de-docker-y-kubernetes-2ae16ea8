@@ -124,7 +124,7 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 [Semana 06] ⚓ Helm: Empaquetado, Go templates, upgrade/rollback y helm test
      │
      ▼
-[Proyecto Final] 🎓 KubeCafé Express: Docker + StatefulSet + NetworkPolicy + Helm + Argo CD (+250 XP)
+[Proyecto Final] 🎓 KubeCafé Express: Docker + Harbor (Helm) + StatefulSet + NetworkPolicy + Helm + Argo CD (+250 XP)
 ```
 
 ### Tabla de Módulos
@@ -138,7 +138,7 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 | **04** | **💾 Semana 04: Configuración y Almacenamiento** | `ConfigMaps`, `Secrets`, `emptyDir` vs `hostPath`, `PV/PVC`, `StorageClass`, `StatefulSet` (MySQL) + `Headless Service` y **5 Retos Rotos**. | 🟢 Disponible |
 | **05** | **🛡️ Semana 05: Operación y Seguridad** | `Startup/Liveness/Readiness Probes`, `OOMKilled`, `ResourceQuota`, `SecurityContext`, `RBAC` y `NetworkPolicy` nativa. | 🟢 Disponible |
 | **06** | **⚓ Semana 06: Empaquetado con Helm** | `Helm Charts`, `values.yaml`, Go templates, `lint`/`template`, `upgrade`/`rollback`, `helm test` y **6 Retos**. | 🟢 Disponible |
-| **PF** | **🎓 Proyecto Final: KubeCafé Express** | Docker `non-root`, PostgreSQL `StatefulSet`, `NetworkPolicy` Zero Trust, `PSS: restricted`, Helm y **Argo CD GitOps**. | 🔥 Activo |
+| **PF** | **🎓 Proyecto Final: KubeCafé Express** | Docker `non-root`, **Harbor Registry (Helm)**, PostgreSQL `StatefulSet`, `NetworkPolicy` Zero Trust, `PSS: restricted`, Helm y **Argo CD GitOps**. | 🔥 Activo |
 
 ### 📂 Explorar Unidades por Semana (Contraer / Expandir)
 
@@ -218,7 +218,8 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 
 - **Guía Completa (6 Misiones):** [Proyecto Final KubeCafé Express](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/proyecto-final)
 - **Bitácora (+50 XP):** [Plantilla Paso a Paso](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/proyecto-final/bitacora.md)
-- **GitOps:** [Guía Argo CD (`NodePort`)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/proyecto-final/gitops/install-argocd.md)
+- **Registry OCI:** [Guía Harbor vía Helm (`harbor.local:30002`)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/proyecto-final/registry/install-harbor.md)
+- **GitOps:** [Guía Argo CD (`NodePort HTTP`)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/proyecto-final/gitops/install-argocd.md)
 - **Bonus Comunidad (+250 XP):** [Formulario Visual de Bonus](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)
 
 </details>
