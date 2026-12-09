@@ -51,6 +51,6 @@ cp -r semana-06-helm/2.reto-roto/* aportes-comunidad/soluciones-retos/<tu-usuari
 ---
 
 ### 🚀 Siguiente paso: `🎓 Proyecto Final — KubeCafé Express (+250 XP)`
-Integra **Docker + Harbor Registry (Helm) + StatefulSet + NetworkPolicy (`PSS: restricted`) + Helm + Argo CD GitOps** y avanza hacia el rango máximo **🏆 Almirante K8s (`1,000 XP`)**:
+Integra **Docker + Harbor Registry (Helm) + StatefulSet + NetworkPolicy (`PSS: restricted`) + Helm + Argo CD GitOps + Prometheus & Grafana** y avanza hacia el rango máximo **🏆 Almirante K8s (`1,000 XP`)**:
 - 👉 [**Guía Completa del Proyecto Final (`proyecto-final/`)**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/proyecto-final)
 - 👉 [**Formulario de Bonus Comunidad (`+250 XP`)**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)
