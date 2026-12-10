@@ -65,13 +65,14 @@ helm upgrade kubecafe-dev semana-06-helm/1.ejemplos/kubecafe-chart --set replica
 helm history kubecafe-dev
 helm get values kubecafe-dev
 
-# 2. Simular un despliegue roto y revertir en segundos a revisión 1:
-helm upgrade kubecafe-dev semana-06-helm/1.ejemplos/kubecafe-chart --set image.tag=no-existe-999
+# 2. Simular un despliegue roto (--reuse-values conserva replicaCount=3) y revertir a revisión 2:
+helm upgrade kubecafe-dev semana-06-helm/1.ejemplos/kubecafe-chart \
+  --reuse-values --set image.tag=no-existe-999
 kubectl get pods -l app.kubernetes.io/instance=kubecafe-dev
-helm rollback kubecafe-dev 1
+helm rollback kubecafe-dev 2
 helm history kubecafe-dev
 ```
-> 💡 **Respuesta esperada:** tras `helm rollback kubecafe-dev 1`, los Pods vuelven a `Running` con la imagen sana y `helm history` registra la nueva revisión.
+> 💡 **Respuesta esperada:** tras el upgrade roto verás Pods en `ErrImagePull`/`ImagePullBackOff`; tras `helm rollback kubecafe-dev 2`, `helm history` crea la revisión 4 (`Rollback to 2`) y los 3 Pods vuelven a `Running`.
 
 ---
 

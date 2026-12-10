@@ -173,7 +173,7 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 <summary><b>🌐 Semana 03: Redes, Services y Gateway API (13 unidades — Conceptos, 10 Labs y 4 Retos)</b></summary>
 
 - **Conceptos:** `unit-40` — [Guía Semana 03](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway)
-- **Labs 1–10:** [Ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway/1.ejemplos) — `ClusterIP` (`unit-41`), `NodePort` (`unit-42`), `CoreDNS` (`unit-43`), `Gateway API` (`unit-44`–`unit-46`), Frontend + Backend y Canary (`unit-47`), AI Gateway y Cilium LoadBalancer (`unit-48`–`unit-48c`)
+- **Labs 1–10:** [Ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway/1.ejemplos) — `ClusterIP` (`unit-41`), `NodePort` (`unit-42`), `CoreDNS` (`unit-43`), `Gateway API` (`unit-44`–`unit-46`), Frontend + Backend y Canary (`unit-47`), AI Gateway y Cilium LoadBalancer (`unit-48`–`unit-48c`) · [🎯 Mock Exams CKNE (Isovalent)](https://labs.isovalent.com/#/ckne)
 - **Retos:** [4 Retos Rotos de Redes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway/2.reto-roto) (`unit-49`)
 
 </details>
@@ -261,7 +261,7 @@ Para ejecutar las prácticas de este workshop puedes usar:
 3. Antes de abrir un Pull Request con tus soluciones, valídalas localmente con:
    ```bash
    ./scripts/verificar-reto.sh <tu-usuario-github>
-   # Si entregas el Proyecto Final:
+   # Si entregas el Proyecto Final (usa --borrador mientras avanzas):
    ./proyecto-final/scripts/verificar-proyecto-final.sh <tu-usuario-github>
    ```
 4. ¡Abre tu **Pull Request** y el bot de Cloud Native Medellín validará tus retos y actualizará tu portafolio automáticamente!
