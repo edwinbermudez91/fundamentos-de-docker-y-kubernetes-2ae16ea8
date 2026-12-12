@@ -1,1 +1,110 @@
+# ============================================================
+# Sistemas Operativos (macOS / Windows / Linux)
+# ============================================================
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ============================================================
+# Editores e IDEs
+# ============================================================
+.vscode/
+.idea/
+.history/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# ============================================================
+# Datos sensibles, credenciales y secretos
+# ============================================================
+# Variables de entorno
+.env
+.env.*
+!.env.example
+*.env
+
+# Certificados, llaves y credenciales
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+*.ppk
+*-credentials.*
+*credentials*
+*service-account*.json
+secrets/
+.aws/
+.gcp/
+
+# Kubernetes / Helm / Kubeconfig
+kubeconfig
+kubeconfig.*
+*kubeconfig*
+.kube/
+values.secret.yaml
+values.local.yaml
+*-secret-values.yaml
+*-sealed-secret.yaml
+
+# Terraform (por si se usa en labs)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Contraseñas y tokens en archivos de config locales
+config.local.*
+config.secret.*
+
+# ============================================================
+# Docker
+# ============================================================
+docker-compose.override.yml
+docker-compose.local.yml
+
+# ============================================================
+# Logs, temporales y grabaciones
+# ============================================================
+*.log
+*.tmp
+*.temp
+*.cast
+tmp/
+temp/
+logs/
+
+# ============================================================
+# Binarios y artefactos pesados
+# ============================================================
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.gz
+*.iso
+*.img
+
+# ============================================================
+# Node y Python
+# ============================================================
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
