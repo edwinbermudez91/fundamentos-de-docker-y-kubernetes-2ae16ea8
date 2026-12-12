@@ -88,3 +88,5 @@ helm test kubecafe-dev --logs
 ```bash
 helm uninstall kubecafe-dev kubecafe-prod || true
 ```
+
+> 📖 **Guía extendida con explicaciones y respuestas esperadas:** [semana-06-helm/1.ejemplos/README.md](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-06-helm/1.ejemplos/README.md)

@@ -257,7 +257,7 @@ Para ejecutar las prácticas de este workshop puedes usar:
 ## 🤝 Cómo Contribuir y Sumarte a la Tripulación
 
 1. Realiza un **Fork** del repositorio oficial: [https://github.com/edwinbermudez91/Fundamentos-Kubernetes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes).
-2. Regístrate en el muro con el [Formulario Visual de Registro](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml) y revisa las [Preguntas Frecuentes (FAQ)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/faq.md) si tienes dudas.
+2. Regístrate en el muro con el [Formulario Visual de Registro](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml), consulta las [Diapositivas PDF](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/recursos/diapositivas), el [Cheatsheet (`kubectl` + Helm)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/cheatsheet-kubectl.md) y las [Preguntas Frecuentes (FAQ)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/faq.md) si tienes dudas.
 3. Antes de abrir un Pull Request con tus soluciones, valídalas localmente con:
    ```bash
    ./scripts/verificar-reto.sh <tu-usuario-github>

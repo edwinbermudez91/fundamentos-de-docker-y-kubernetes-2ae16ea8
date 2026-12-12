@@ -27,6 +27,7 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio Oficial:** [Fundamentos-Kubernetes / semana-05-operacion-seguridad](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-05-operacion-seguridad)
+* **Diapositivas (PDF):** [5.KubeCafe-Operacion-Salud-y-Seguridad.pdf](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf)
 * **Comunidad:** [Cloud Native Medellín (CNCF Chapter)](https://ocgroups.dev/cncf/group/2majk4r)
 
 ### 🗺️ Mapa Visual de Operación y Seguridad (☕ KubeCafé)

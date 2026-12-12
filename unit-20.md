@@ -26,6 +26,7 @@ Revisa este tutorial oficial en iximiuz Labs para marcar esta sección en verde:
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio del Módulo:** [Fundamentos-Kubernetes / semana-01-arquitectura](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura)
+* **Diapositivas (PDF):** [1.KubeCafe-De-Docker-a-Kubernetes.pdf](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf)
 * **Comunidad Oficial CNCF:** [Cloud Native Medellín en CNCF Community Groups](https://ocgroups.dev/cncf/group/2majk4r)
 * **Documentación Oficial:** [Kubernetes Docs (Español)](https://kubernetes.io/es/docs/home/) • [kubectl Cheat Sheet](https://kubernetes.io/es/docs/reference/kubectl/cheatsheet/) • [Guía de Pods](https://kubernetes.io/es/docs/concepts/workloads/pods/)
 

@@ -25,6 +25,8 @@ playgrounds:
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio Oficial:** [Fundamentos-Kubernetes / semana-06-helm](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-06-helm)
+* **Diapositivas (PDF):** [6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/diapositivas/6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf)
+* **Cheatsheet (`kubectl` + Helm):** [recursos/cheatsheet-kubectl.md](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/cheatsheet-kubectl.md)
 * **Comunidad:** [Cloud Native Medellín (CNCF Chapter)](https://ocgroups.dev/cncf/group/2majk4r)
 
 ### 🗺️ Flujo de Trabajo de Helm (☕ Kit de Franquicia KubeCafé)

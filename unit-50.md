@@ -27,6 +27,7 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 
 En KubeCafé, la receta y los precios del menú (`ConfigMap`) no vienen impresos dentro de la cafetera; las llaves de la caja fuerte (`Secret`) se guardan aparte, y las ventas del día se almacenan en una bodega externa (`PersistentVolume`) o en una base de datos con identidad estable (`StatefulSet` + `Headless Service`) para sobrevivir aunque se reinicien los Pods.
 
+* **Diapositivas (PDF):** [4.KubeCafe-Configuracion-y-Almacenamiento.pdf](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf)
 * **Documentación Oficial:** [ConfigMaps](https://kubernetes.io/es/docs/concepts/configuration/configmap/) • [Secrets](https://kubernetes.io/es/docs/concepts/configuration/secret/) • [PV/PVC](https://kubernetes.io/es/docs/concepts/storage/persistent-volumes/) • [StorageClasses](https://kubernetes.io/es/docs/concepts/storage/storage-classes/) • [Rancher `local-path-provisioner`](https://github.com/rancher/local-path-provisioner) • [StatefulSets](https://kubernetes.io/es/docs/concepts/workloads/controllers/statefulset/) • [Headless Services](https://kubernetes.io/es/docs/concepts/services-networking/service/#headless-services)
 
 ### 🗺️ Diagrama de Componentes

@@ -56,3 +56,5 @@ helm create /tmp/mi-primer-chart
 ```bash
 rm -rf /tmp/mi-primer-chart
 ```
+
+> 📖 **Guía extendida con salidas completas:** [semana-06-helm/1.ejemplos/README.md](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-06-helm/1.ejemplos/README.md)

@@ -26,6 +26,7 @@ Revisa este tutorial oficial en iximiuz Labs para marcar esta sección en verde:
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio del Módulo:** [Fundamentos-Kubernetes / semana-00-fundamentos-docker](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-00-fundamentos-docker)
+* **Diapositivas (PDF):** [0.Fundamentos-Docker.pdf](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/diapositivas/0.Fundamentos-Docker.pdf)
 * **Comunidad Oficial CNCF:** [Cloud Native Medellín en CNCF Community Groups](https://ocgroups.dev/cncf/group/2majk4r)
 * **Documentación Oficial:** [Docker Docs](https://docs.docker.com/) • [Referencia de Dockerfile](https://docs.docker.com/reference/dockerfile/) • [Referencia de CLI](https://docs.docker.com/reference/cli/docker/)
 

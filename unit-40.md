@@ -31,6 +31,7 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ### Workshop De Cero a Capitán en Kubernetes — Cloud Native Medellín 🏔️☕
 
 * **Repositorio Oficial:** [Fundamentos-Kubernetes en GitHub](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-03-services-gateway)
+* **Diapositivas (PDF):** [3.KubeCafe-Services-y-Gateway-API.pdf](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf)
 * **Panel Interactivo 360°:** [Abrir en el Navegador](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/panel-interactivo-kubecafe.html)
 
 ---
