@@ -20,7 +20,7 @@ tagz:
 - HandsOn
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-25
+updatedAt: 2026-12-19
 
 cover: __static__/cover.png
 ---
@@ -129,16 +129,16 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 
 ### Tabla de Módulos
 
-| Semana | Módulo | Temas Clave | Estado |
+| Semana | Módulo | Temas Clave | Guía y retos |
 | :---: | :--- | :--- | :---: |
-| **00** | **🐳 Semana 00: Fundamentos de Docker** | `Dockerfile`, capas OCI, redes, volúmenes, Harbor, Ollama (IA), Trivy y Kind load. | 🟢 Activo |
-| **01** | **🌱 Semana 01: Arquitectura K8s y Pods** | Control Plane vs Nodos, `kubectl`, manifiestos YAML, Pods multicontenedor y Headlamp. | 🟢 Activo |
-| **02** | **🔄 Semana 02: Deployments y Autorreparación** | ReplicaSets, Deployments, *Rolling Updates*, *Rollbacks*, *Self-healing* y Probes. | 🟢 Disponible |
-| **03** | **🌐 Semana 03: Redes en Kubernetes** | `ClusterIP`, `NodePort`, `LoadBalancer` (Cilium L2), `CoreDNS`, **Gateway API** y **AI Gateway**. | 🟢 Disponible |
-| **04** | **💾 Semana 04: Configuración y Almacenamiento** | `ConfigMaps`, `Secrets`, `emptyDir` vs `hostPath`, `PV/PVC`, `StorageClass`, `StatefulSet` (MySQL) + `Headless Service` y **5 Retos Rotos**. | 🟢 Disponible |
-| **05** | **🛡️ Semana 05: Operación y Seguridad** | `Startup/Liveness/Readiness Probes`, `OOMKilled`, `ResourceQuota`, `SecurityContext`, `RBAC` y `NetworkPolicy` nativa. | 🟢 Disponible |
-| **06** | **⚓ Semana 06: Empaquetado con Helm** | `Helm Charts`, `values.yaml`, Go templates, `lint`/`template`, `upgrade`/`rollback`, `helm test` y **6 Retos**. | 🟢 Disponible |
-| **PF** | **🎓 Proyecto Final: KubeCafé Express** | Docker `non-root`, **Harbor Registry (Helm)**, PostgreSQL `StatefulSet`, `NetworkPolicy` Zero Trust, `PSS: restricted`, Helm, **Argo CD GitOps** y **Prometheus + Grafana**. | 🔥 Activo |
+| **00** | **🐳 Semana 00: Fundamentos de Docker** | `Dockerfile`, capas OCI, redes, volúmenes, Harbor, Ollama (IA), Trivy y Kind load. | [5 retos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-00-fundamentos-docker/README.md) |
+| **01** | **🌱 Semana 01: Arquitectura K8s y Pods** | Control Plane vs Nodos, `kubectl`, manifiestos YAML, Pods multicontenedor y Headlamp. | [4 retos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-01-arquitectura/README.md) |
+| **02** | **🔄 Semana 02: Deployments y Autorreparación** | ReplicaSets, Deployments, *Rolling Updates*, *Rollbacks*, *Self-healing* y Probes. | [4 retos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-02-deployments/README.md) |
+| **03** | **🌐 Semana 03: Redes en Kubernetes** | `ClusterIP`, `NodePort`, `LoadBalancer` (Cilium L2), `CoreDNS`, **Gateway API** y **AI Gateway**. | [4 retos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-03-services-gateway/README.md) |
+| **04** | **💾 Semana 04: Configuración y Almacenamiento** | `ConfigMaps`, `Secrets`, `emptyDir` vs `hostPath`, `PV/PVC`, `StorageClass`, `StatefulSet` (MySQL) + `Headless Service` y **5 Retos Rotos**. | [5 retos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-04-configuracion-almacenamiento/README.md) |
+| **05** | **🛡️ Semana 05: Operación y Seguridad** | `Startup/Liveness/Readiness Probes`, `OOMKilled`, `ResourceQuota`, `SecurityContext`, `RBAC` y `NetworkPolicy` nativa. | [4 retos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-05-operacion-seguridad/README.md) |
+| **06** | **⚓ Semana 06: Empaquetado con Helm** | `Helm Charts`, `values.yaml`, Go templates, `lint`/`template`, `upgrade`/`rollback`, `helm test` y **6 Retos**. | [6 retos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/semana-06-helm/README.md) |
+| **PF** | **🎓 Proyecto Final: KubeCafé Express** | Docker `non-root`, **Harbor Registry (Helm)**, PostgreSQL `StatefulSet`, `NetworkPolicy` Zero Trust, `PSS: restricted`, Helm, **Argo CD GitOps** y **Prometheus + Grafana**. | [Opcional](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/proyecto-final/README.md) |
 
 ### 📂 Explorar Unidades por Semana (Contraer / Expandir)
 
@@ -227,20 +227,28 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 
 ---
 
+## 🎓 Certificado de participación
+
+1. Confirma tu nombre completo en el [Muro de Asistentes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/ASISTENTES.md). Puedes corregirlo con el [formulario de registro](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml).
+2. Entrega los **32 retos de las semanas 00 a 06** mediante Pull Requests y comprueba que pasen las validaciones de GitHub. Las bitácoras semanales, los puntos adicionales y el proyecto final son opcionales para el certificado.
+3. Cuando el organizador apruebe la solicitud automática, abre tu [portafolio](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/aportes-comunidad/soluciones-retos) y selecciona **Descargar mi certificado**.
+
+El [certificado](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/certificados/README.md) indica **7 semanas** o **7 semanas + Proyecto Final**. Escanea el QR o introduce el ID `KCF-...` en el [portal de verificación](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/).
+
 ## 🏆 Rangos de Navegación (Gamificación)
 
 A medida que avances en las unidades y envíes tus Pull Requests resolviendo retos o registres tu bitácora semanal en GitHub ([ASISTENTES.md](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/ASISTENTES.md)), sumarás puntos (**+10 XP** registro inicial, **+10 XP** por cada reto roto validado, **+10 XP Bonus** por bitácora semanal, **+250 XP** por el Proyecto Final y hasta **+350 XP** en bonus de producción/comunidad) e irás ascendiendo de rango:
 
 * ⛵ **Marinero (10 XP base):** Te registraste en el muro de tripulantes de `ASISTENTES.md` mediante el [Formulario Visual de Registro](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml).
 * 🧭 **Timonel K8s (2+ Semanas al 100%):** Resolviste y validaste todos los *Retos Rotos* de al menos **2 semanas**.
-* ⚓ **Capitán K8s (7 Semanas al 100%):** Dominas la navegación del clúster y completaste todos los módulos del workshop (`400 XP` base).
+* ⚓ **Capitán K8s (7 Semanas al 100%):** Dominas la navegación del clúster y completaste todos los módulos del workshop (hasta **400 XP** con el registro, los 32 retos y las 7 bitácoras).
 * 🏆 **Almirante K8s — Élite (7 Semanas + `1,000 XP`):** Completaste las 7 semanas, el Proyecto Final KubeCafé Express (`+250 XP`) y la Ruta Bonus de Producción + Comunidad (`+350 XP` vía [Formulario de Bonus](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)).
 
 ---
 
 ## 🛠️ Herramientas de Laboratorio Recomendadas
 
-Para ejecutar las prácticas de este workshop puedes usar:
+Consulta la [matriz de compatibilidad](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/COMPATIBILIDAD.md) antes de elegir tu entorno. Encontrarás las guías en [Recursos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/README.md) y los comandos de preparación y validación en [Scripts](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/scripts/README.md).
 
 1. **Laboratorio en iximiuz Labs / Navegador:**  
    Entorno interactivo con terminal Linux lista para usar sin instalar nada en tu máquina física.
@@ -258,10 +266,10 @@ Para ejecutar las prácticas de este workshop puedes usar:
 
 1. Realiza un **Fork** del repositorio oficial: [https://github.com/edwinbermudez91/Fundamentos-Kubernetes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes).
 2. Regístrate en el muro con el [Formulario Visual de Registro](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml), consulta las [Diapositivas PDF](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/recursos/diapositivas), el [Cheatsheet (`kubectl` + Helm)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/cheatsheet-kubectl.md) y las [Preguntas Frecuentes (FAQ)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/faq.md) si tienes dudas.
-3. Antes de abrir un Pull Request con tus soluciones, valídalas localmente con:
+3. Antes de abrir un Pull Request con tus soluciones, reemplaza `TU-USUARIO` por tu usuario de GitHub y valida desde la raíz de tu fork.
    ```bash
-   ./scripts/verificar-reto.sh <tu-usuario-github>
+   ./scripts/verificar-reto.sh TU-USUARIO
    # Si entregas el Proyecto Final (usa --borrador mientras avanzas):
-   ./proyecto-final/scripts/verificar-proyecto-final.sh <tu-usuario-github>
+   ./proyecto-final/scripts/verificar-proyecto-final.sh TU-USUARIO
    ```
 4. ¡Abre tu **Pull Request** y el bot de Cloud Native Medellín validará tus retos y actualizará tu portafolio automáticamente!

@@ -6,7 +6,7 @@ title: "💾 Semana 04 • Retos: Los 5 Retos Rotos de Configuración y Storage 
 name: modulo-04-retos-rotos
 
 createdAt: 2026-11-20
-updatedAt: 2026-11-20
+updatedAt: 2026-12-19
 
 challenges:
   storage-make-service-refuse-to-start-without-data-volume: {}
@@ -39,9 +39,17 @@ Reproduce, diagnostica (`kubectl describe`, `kubectl get pv,pvc,cm,secrets`) y r
 | **05** | `05-configmap-volumen-roto.yaml` | `ContainerCreating` (`MountVolume.SetUp failed`) |
 
 ### Entrega en GitHub (+50 XP)
+
+Desde la raíz de tu fork, sustituye `TU-USUARIO` por tu usuario de GitHub y copia los retos sin sobrescribir tu trabajo.
+
 ```bash
-mkdir -p aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-04
-cp semana-04-configuracion-almacenamiento/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-04/
-./scripts/verificar-reto.sh <tu-usuario-github> semana-04
+mkdir -p aportes-comunidad/soluciones-retos/TU-USUARIO/semana-04
+cp -n semana-04-configuracion-almacenamiento/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/TU-USUARIO/semana-04/
 ```
-Repara los 5 archivos dentro de tu carpeta personal y envía tu Pull Request siguiendo el [Manual de la Comunidad](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/aportes-comunidad/README.md).
+
+Corrige las copias en tu carpeta personal. Antes de abrir el Pull Request, valida la entrega.
+
+```bash
+./scripts/verificar-reto.sh TU-USUARIO semana-04
+```
+Consulta el [Manual de la Comunidad](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/aportes-comunidad/README.md).

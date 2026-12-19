@@ -6,7 +6,7 @@ title: "🔄 Semana 02 • Retos: Los 4 Retos Rotos de Deployments (+40 XP)"
 name: modulo-02-retos-rotos
 
 createdAt: 2026-11-15
-updatedAt: 2026-11-19
+updatedAt: 2026-12-19
 challenges:
   kubernetes-pull-private-image: {}
 ---
@@ -83,15 +83,15 @@ kubectl apply -f $PWD/semana-02-deployments/2.reto-roto/04-deployment-yaml-ident
 
 1. **Copia los 4 archivos a tu carpeta personal** dentro de tu fork del repositorio:
    ```bash
-   mkdir -p aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-02
-   cp $PWD/semana-02-deployments/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-02/
+   mkdir -p aportes-comunidad/soluciones-retos/TU-USUARIO/semana-02
+   cp -n semana-02-deployments/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/TU-USUARIO/semana-02/
    ```
-2. **Corrige cada archivo** dentro de `aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-02/` manteniendo los nombres exactos y agregando comentarios `#` explicando cuál era el error y cómo lo solucionaste.
+2. **Corrige cada archivo** dentro de `aportes-comunidad/soluciones-retos/TU-USUARIO/semana-02/` manteniendo los nombres exactos y agregando comentarios `#` explicando cuál era el error y cómo lo solucionaste.
 3. **Valida que todos apliquen limpio** en tu clúster local antes de subirlos:
    ```bash
-   kubectl apply -f aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-02/
+   kubectl apply -f aportes-comunidad/soluciones-retos/TU-USUARIO/semana-02/
    kubectl get deployments
-   ./scripts/verificar-reto.sh <tu-usuario-github> semana-02
+   ./scripts/verificar-reto.sh TU-USUARIO semana-02
    ```
 4. **Envía tu Pull Request** a la rama `main` de [Fundamentos-Kubernetes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes).  
    Al aprobarse, el sistema evaluará tus manifiestos, sumará **+40 XP** en [`ASISTENTES.md`](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/ASISTENTES.md) y actualizará automáticamente tu **Portafolio Profesional** y tu **Tarjeta PNG para LinkedIn**.

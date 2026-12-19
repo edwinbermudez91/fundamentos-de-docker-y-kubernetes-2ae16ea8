@@ -6,7 +6,7 @@ title: "🌱 Semana 01 • Retos: Los 4 Retos Rotos de Pods y Diagnóstico"
 name: modulo-01-retos-rotos
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-19
 challenges:
   kubernetes-pod-with-sleepy-init-sequence: {}
 ---
@@ -100,6 +100,6 @@ kubectl apply -f $PWD/semana-01-arquitectura/2.reto-roto/04-pod-yaml-molesto.yam
    * `03-pod-pendiente-infinito.yaml` (+10 XP)
    * `04-pod-yaml-molesto.yaml` (+10 XP)
 2. Cada archivo resuelto que pase la validación estricta de contenido sumará **+10 XP** inmediatamente.
-3. Al completar los 4 retos de la Semana 01, valida localmente con `./scripts/verificar-reto.sh <tu-usuario> semana-01` — ¡tu semana contará como **100% Completada** para ascender a **🧭 Timonel** o **⚓ Capitán K8s**!
+3. Al completar los 4 retos de la Semana 01, valida localmente con `./scripts/verificar-reto.sh TU-USUARIO semana-01` — ¡tu semana contará como **100% Completada** para ascender a **🧭 Timonel** o **⚓ Capitán K8s**!
 4. Abre tu **Pull Request** y nuestro bot actualizará la tabla de posiciones en [`ASISTENTES.md`](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/ASISTENTES.md).
 

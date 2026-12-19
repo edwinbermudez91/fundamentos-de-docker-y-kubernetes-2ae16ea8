@@ -11,6 +11,7 @@ kind: program
 * **Comunidad CNCF Medellín:** [https://community.cncf.io/cloud-native-medellin/](https://community.cncf.io/cloud-native-medellin/)
 * **Sitio Web:** [https://cloudnativemedellin.com/](https://cloudnativemedellin.com/)
 * **Duración:** 7 Módulos (Semanas 00–06, teórico-prácticos con retos interactivos)
+* **[Certificado de participación](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/certificados/README.md)** — Registro y 32 retos validados. El proyecto final es opcional.
 * **Nivel:** Principiante a Intermedio (No se requiere experiencia previa en Kubernetes)
 
 ---
@@ -231,21 +232,30 @@ En el mundo profesional no aplicamos decenas de archivos YAML sueltos. Utilizamo
 
 ## 🎓 Proyecto Final: KubeCafé Express (`+250 XP` · Ruta a `1,000 XP` / 🏆 Almirante K8s)
 
+Consulta la [guía del proyecto](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/proyecto-final/README.md) para elegir entre un clúster local e iximiuz Labs. Prepara un entorno virtual de Python con `PyYAML`, `Pillow` y `jsonschema` para validar los manifiestos y las capturas.
+
 * **Arquitectura Integrada (6 Misiones):**
   * **Misión 1:** Personalización con `preparar-mi-sucursal.sh` (`mi-sucursal.yaml`, `argocd-application.yaml`).
   * **Misión 2:** 3 microservicios endurecidos (`Mostrador` Nginx + `Caja` Python + `Barista` Worker) corriendo como `UID 10001` no-root.
   * **Misión 3:** **Harbor Registry vía Helm** (persistencia + Trivy + DNS interno `harbor.local:30002`) + despliegue Helm + PostgreSQL en `StatefulSet` con `StorageClass` dinámico y `helm test`.
   * **Misión 4:** Pruebas de fuego CKA/CKAD/CKS (escalado paralelo, caos en `bodega-db-0`, `NetworkPolicy` Zero Trust y `Pod Security Standards: restricted`).
   * **Misión 5:** GitOps con **Argo CD** (`Auto-Sync` y `Self-Heal`) desde tu propio Fork.
-  * **Misión 6:** Bitácora paso a paso (`+50 XP`), validador `verificar-proyecto-final.sh`, **Observabilidad (Prometheus + Grafana)** y ruta bonus (`+350 XP`) hasta **`1,000 XP`**.
+  * **Misión 6 (+60 XP)** — Completa la bitácora (+50 XP), adjunta las capturas, ejecuta `verificar-proyecto-final.sh` y abre el PR (+10 XP).
+
+### Bonus de producción y comunidad
+
+Para practicar el escalado manual de Barista, deja `hpa.enabled` en `false`. Para el bonus de producción (+100 XP), activa `hpa.enabled` y `monitoring.serviceMonitor.enabled` y sigue la [guía de Prometheus y Grafana](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/proyecto-final/observability/install-monitoring.md). Observa el escalado con `kubectl get hpa -n kubecafe-express -w`.
+
+Envía enlaces públicos en el [formulario de comunidad](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml) para obtener hasta 250 XP adicionales. Solo suman las evidencias con estado **verificado**. Si aparece **corregir**, revisa el enlace y actualiza la entrega.
 
 ---
 
 ## 🧭 Metodología de los "Retos Rotos"
 
-Cada módulo semanal cuenta con su respectivo reto roto en el repositorio:
+Consulta la [guía de contribución](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/CONTRIBUTING.md) y sigue estos pasos para cada reto.
+
 1. Navega a la carpeta semanal correspondiente en el repositorio oficial.
-2. Identifica el error aplicando el archivo en tu clúster de laboratorio.
+2. Copia el reto a `aportes-comunidad/soluciones-retos/TU-USUARIO/semana-XX/` en tu fork y reproduce el fallo siguiendo la guía semanal.
 3. Investiga con comandos de diagnóstico: `kubectl get`, `kubectl describe`, `kubectl logs`.
-4. Corrige el archivo en tu rama de trabajo y agrégalo en `aportes-comunidad/soluciones-retos/<tu-usuario>/`.
+4. Corrige tu copia y ejecuta `./scripts/verificar-reto.sh TU-USUARIO semana-XX` con tu usuario y la semana correspondiente.
 5. Envía tu Pull Request para que sea revisado por los mentores de Cloud Native Medellín.

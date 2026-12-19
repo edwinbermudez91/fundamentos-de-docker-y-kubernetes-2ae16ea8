@@ -6,7 +6,7 @@ title: "🐳 Semana 00 • Retos: El Puente a Kind y los 5 Retos Rotos de Docker
 name: modulo-00-retos-rotos
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-19
 challenges:
   fix-go-container-image-broken-by-recent-change: {}
 ---
@@ -111,5 +111,5 @@ docker rm -f test-reto-05
 ### 🏆 ¿Cómo enviar tus soluciones?
 1. Realiza un Fork de [Fundamentos-Kubernetes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes).
 2. Clónalo y soluciona cada reto en tu máquina.
-3. Copia tus soluciones a `aportes-comunidad/soluciones-retos/<tu-usuario>/semana-00/` y valídalas antes de subirlas con `./scripts/verificar-reto.sh <tu-usuario>`.
+3. Copia tus soluciones a `aportes-comunidad/soluciones-retos/<tu-usuario>/semana-00/` y valídalas antes de subirlas con `./scripts/verificar-reto.sh TU-USUARIO`.
 4. Abre tu **Pull Request** para subir de rango en [`ASISTENTES.md`](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/ASISTENTES.md).

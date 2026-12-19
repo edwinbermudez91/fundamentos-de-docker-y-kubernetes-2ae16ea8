@@ -6,7 +6,7 @@ title: "🛡️ Semana 05 • Retos: Los 4 Retos Rotos de Seguridad (+40 XP)"
 name: modulo-05-retos-rotos
 
 createdAt: 2026-11-25
-updatedAt: 2026-11-25
+updatedAt: 2026-12-19
 playgrounds:
   k3s: {}
 ---
@@ -37,9 +37,16 @@ Reproduce, diagnostica (`kubectl describe`, `kubectl logs`, `kubectl auth can-i`
 | **04** | `04-rbac-permisos-insuficientes.yaml` | `Role` sin permisos `get`/`list` en `pods` |
 
 ### Entrega en GitHub (+40 XP)
+
+Desde la raíz de tu fork, sustituye `TU-USUARIO` por tu usuario de GitHub y copia los retos sin sobrescribir tu trabajo.
+
 ```bash
-cd Fundamentos-Kubernetes
-mkdir -p aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-05
-cp semana-05-operacion-seguridad/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-05/
-./scripts/verificar-reto.sh <tu-usuario-github> semana-05
+mkdir -p aportes-comunidad/soluciones-retos/TU-USUARIO/semana-05
+cp -n semana-05-operacion-seguridad/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/TU-USUARIO/semana-05/
+```
+
+Corrige las copias en tu carpeta personal. Antes de abrir el Pull Request, valida la entrega.
+
+```bash
+./scripts/verificar-reto.sh TU-USUARIO semana-05
 ```
