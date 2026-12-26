@@ -6,7 +6,7 @@ title: "🌐 Semana 03 • Lab 8: Cilium Gateway API (Gateway y HTTPRoute)"
 name: modulo-03-lab-08-gateway-api
 
 createdAt: 2026-11-17
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 
 challenges:
   linux-call-http-api-with-curl-process-json-with-jq: {}
@@ -35,8 +35,11 @@ Este laboratorio utiliza **Cilium** (el CNI del clúster) como controlador nativ
 
 ## 📦 Paso 0: Asegúrate de estar en la raíz del repositorio
 ```bash
-git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git 2>/dev/null || true
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 ```
 
 ---

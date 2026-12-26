@@ -22,6 +22,8 @@ kind: program
 
 ---
 
+Antes de empezar, revisa la [matriz de competencias](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/competencias.md). Al terminar cada semana, comprueba que puedas repetir la práctica y explicar cómo verificaste el resultado.
+
 ## 🎯 Objetivos de Aprendizaje
 
 Al finalizar este entrenamiento serás capaz de:

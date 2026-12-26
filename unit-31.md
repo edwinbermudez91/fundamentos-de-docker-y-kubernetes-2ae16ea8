@@ -6,7 +6,7 @@ title: "🔄 Semana 02 • Lab 1: Primer Deployment, Self-Healing y Escalado en 
 name: modulo-02-lab-01-primer-deployment
 
 createdAt: 2026-11-15
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   edit-file-in-running-kubernetes-pod: {}
 ---
@@ -91,6 +91,16 @@ spec:
 ## 🛠️ Paso a Paso en Terminal
 
 ### Paso 1: Verificar tu clúster y aplicar el Deployment
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 # Verificar nodos activos
 kubectl get nodes

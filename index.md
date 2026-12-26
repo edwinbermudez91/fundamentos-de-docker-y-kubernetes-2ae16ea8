@@ -20,7 +20,7 @@ tagz:
 - HandsOn
 
 createdAt: 2026-10-23
-updatedAt: 2026-12-19
+updatedAt: 2026-12-25
 
 cover: __static__/cover.png
 ---
@@ -39,9 +39,14 @@ cover: __static__/cover.png
 
 ---
 
-> 🎮 **Simulador Visual Interactivo KubeCafé:**  
-> Aprende visualmente cómo opera Kubernetes paso a paso (Pods, Nodos, Schedulers, Kubelet y Autorreparación de Deployments) directamente en tu navegador:  
-> 👉 [**Abrir Simulador Interactivo de Kubernetes (KubeCafé)**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)
+## Empieza aquí
+
+1. Abre **Semana 00 → Fundamentos de Docker** y continúa con **Lab 1 · Nginx en Alpine**. En la terminal, ejecuta `docker version`. Debes ver las secciones `Client` y `Server`. Si falta la segunda, inicia Docker o abre una consola con Docker disponible.
+2. Ejecuta los bloques en orden. En una consola nueva, vuelve a preparar el repositorio. Cuando veas `semana-00-fundamentos-docker`, ya estás en la carpeta correcta. Los ejemplos que usan `$PWD` parten de ahí.
+3. Comprueba el resultado antes de limpiar. En el primer laboratorio, busca **HTTP 200** en la respuesta de Nginx. Libera el puerto 8080 antes de pasar a Python.
+4. Al final de cada semana, abre **Retos Rotos**. Para guardar tus soluciones en GitHub, sigue la sección de entrega en tu propia copia del repositorio (*fork*). Guarda el trabajo antes de cerrar una sesión temporal.
+
+**¿Ya empezaste?** Consulta la [matriz de competencias](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/competencias.md) para elegir qué repasar y la [guía para sincronizar tu fork](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/como-sincronizar-tu-fork.md) para incorporar cambios de la [edición 1.0.1](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/CHANGELOG.md).
 
 ---
 
@@ -155,7 +160,7 @@ Para entender Kubernetes sin dolor de cabeza, a lo largo de este workshop usamos
 <summary><b>🌱 Semana 01: Arquitectura de Kubernetes y Pods (9 unidades — Conceptos, 7 Labs y 4 Retos)</b></summary>
 
 - **Conceptos:** `unit-20` — [Guía Semana 01](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura)
-- **Labs 0–7:** [Ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura/1.ejemplos) — Kind + Headlamp (`unit-21`), Primer Pod (`unit-22`), Multi-contenedor (`unit-23`), Recursos y Env (`unit-24`), Init Containers (`unit-25`), Health Checks (`unit-26`), Ollama y Observabilidad (`unit-27`)
+- **Labs 1–7:** [Ejemplos](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura/1.ejemplos) — Kind + Headlamp (`unit-21`), Primer Pod (`unit-22`), Multi-contenedor (`unit-23`), Recursos y Env (`unit-24`), Init Containers (`unit-25`), Health Checks (`unit-26`), Ollama y Observabilidad (`unit-27`)
 - **Retos:** [4 Retos Rotos de Pods](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura/2.reto-roto) (`unit-28`)
 
 </details>
@@ -241,7 +246,8 @@ A medida que avances en las unidades y envíes tus Pull Requests resolviendo ret
 
 * ⛵ **Marinero (10 XP base):** Te registraste en el muro de tripulantes de `ASISTENTES.md` mediante el [Formulario Visual de Registro](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml).
 * 🧭 **Timonel K8s (2+ Semanas al 100%):** Resolviste y validaste todos los *Retos Rotos* de al menos **2 semanas**.
-* ⚓ **Capitán K8s (7 Semanas al 100%):** Dominas la navegación del clúster y completaste todos los módulos del workshop (hasta **400 XP** con el registro, los 32 retos y las 7 bitácoras).
+* ⚓ **Capitán K8s** — Registro y 32 retos validados (330 XP). Las siete bitácoras suman hasta 70 XP adicionales.
+* 🎓 **Arquitecto K8s** — Proyecto final aprobado con bitácora (+250 XP).
 * 🏆 **Almirante K8s — Élite (7 Semanas + `1,000 XP`):** Completaste las 7 semanas, el Proyecto Final KubeCafé Express (`+250 XP`) y la Ruta Bonus de Producción + Comunidad (`+350 XP` vía [Formulario de Bonus](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml)).
 
 ---

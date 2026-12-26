@@ -6,7 +6,7 @@ title: "🔄 Semana 02 • Lab 4: Barista IA — Microservicio de Inferencia Esc
 name: modulo-02-lab-04-barista-ia
 
 createdAt: 2026-11-15
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   kubernetes-signal-container: {}
 ---
@@ -125,6 +125,16 @@ spec:
 ## 🛠️ Paso a Paso en Terminal
 
 ### Paso 1: Desplegar el Barista IA
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 kubectl apply -f $PWD/semana-02-deployments/1.ejemplos/05-deployment-ia-inferencia.yaml
 kubectl rollout status deployment/barista-ia

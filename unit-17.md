@@ -6,7 +6,7 @@ title: "🐳 Semana 00 • Retos: El Puente a Kind y los 5 Retos Rotos de Docker
 name: modulo-00-retos-rotos
 
 createdAt: 2026-10-23
-updatedAt: 2026-12-19
+updatedAt: 2026-12-25
 challenges:
   fix-go-container-image-broken-by-recent-change: {}
 ---
@@ -41,6 +41,16 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 ---
 
 Cuando uses un clúster local con **Kind**, Kubernetes por defecto intentará buscar las imágenes en Docker Hub o en registros remotos. Para usar imágenes construidas en tu computador sin publicarlas en internet:
+
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
 
 ```bash
 # Carga la imagen local directamente dentro de los nodos del clúster Kind
@@ -108,8 +118,38 @@ curl http://localhost:8080 # Fallo de conexión por enlazar a 127.0.0.1 y puerto
 docker rm -f test-reto-05
 ```
 
-### 🏆 ¿Cómo enviar tus soluciones?
-1. Realiza un Fork de [Fundamentos-Kubernetes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes).
-2. Clónalo y soluciona cada reto en tu máquina.
-3. Copia tus soluciones a `aportes-comunidad/soluciones-retos/<tu-usuario>/semana-00/` y valídalas antes de subirlas con `./scripts/verificar-reto.sh TU-USUARIO`.
-4. Abre tu **Pull Request** para subir de rango en [`ASISTENTES.md`](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/ASISTENTES.md).
+### Entrega en GitHub (+50 XP)
+
+**1. Prepara tu rama.** Crea un [fork](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/fork) si aún no lo tienes. En una terminal con Git, sustituye `TU-USUARIO` por tu nombre de GitHub. Usa una carpeta distinta de la copia de práctica.
+
+```bash
+usuario=TU-USUARIO
+if [ ! -d "$HOME/kubecafe-entregas/.git" ]; then
+  git clone "https://github.com/$usuario/Fundamentos-Kubernetes.git" "$HOME/kubecafe-entregas"
+fi
+cd "$HOME/kubecafe-entregas" && git remote -v
+```
+
+Comprueba que `origin` apunta a tu cuenta. Si ya tienes una entrega en curso, vuelve a su rama con `git switch "$usuario/semana-00"` y pasa al paso 3. Para empezar una nueva, [sincroniza tu fork](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/como-sincronizar-tu-fork.md) y ejecuta lo siguiente con el árbol de trabajo limpio.
+
+```bash
+git switch main && git pull --ff-only origin main && git switch -c "$usuario/semana-00"
+```
+
+**2. Copia los retos.** Conserva los nombres originales y edita solo las copias de tu carpeta personal.
+
+```bash
+destino="aportes-comunidad/soluciones-retos/$usuario/semana-00"
+mkdir -p "$destino"
+cp -Rn semana-00-fundamentos-docker/2.reto-roto/0* "$destino/"
+ls "$destino"
+```
+
+**3. Corrige y valida.** Debes tener **5 carpetas**. Reproduce el fallo, corrige la copia y comprueba el resultado. Repite la validación después de cada cambio.
+
+```bash
+./scripts/verificar-reto.sh "$usuario" semana-00
+git status --short
+```
+
+**4. Envía la solución.** Cuando pase la validación, revisa que solo incluyas tus soluciones. Sigue la [guía de entrega](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/CONTRIBUTING.md) para hacer el commit, subir la rama y abrir el Pull Request hacia `main` del repositorio original. Comprueba en GitHub que las validaciones estén en verde.

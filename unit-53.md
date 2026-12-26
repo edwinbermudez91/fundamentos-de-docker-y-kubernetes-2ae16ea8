@@ -6,7 +6,7 @@ title: "💾 Semana 04 • Lab 4: Volúmenes Efímeros (emptyDir) vs Nodo (hostP
 name: modulo-04-lab-04-emptydir-hostpath
 
 createdAt: 2026-11-20
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 
 playgrounds:
   k3s: {}
@@ -33,7 +33,11 @@ playgrounds:
 
 ### Paso a paso y Respuesta Esperada
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 kubectl apply -f semana-04-configuracion-almacenamiento/1.ejemplos/04-volumen-emptydir-vs-hostpath.yaml
 kubectl wait --for=condition=ready pod/pod-almacenamiento-local --timeout=60s
 

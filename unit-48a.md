@@ -6,7 +6,7 @@ title: "🌐 Semana 03 • Lab 9: Canary Deployment con Gateway API (80% / 20%)"
 name: modulo-03-lab-09-canary-gateway
 
 createdAt: 2026-11-19
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 
 challenges:
   linux-inspect-network-interfaces-and-routes: {}
@@ -33,7 +33,11 @@ A diferencia del **Laboratorio 6** (donde el porcentaje dependía del número de
 
 ### Paso 1: Aplica el manifiesto y prueba por CLI
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 kubectl apply -f semana-03-services-gateway/1.ejemplos/07-gateway-canary-deployment.yaml
 kubectl get httproute menu-canary-route
 

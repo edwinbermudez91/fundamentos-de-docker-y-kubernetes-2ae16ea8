@@ -6,7 +6,7 @@ title: "🛡️ Semana 05 • Labs 3 y 4: ResourceQuota, LimitRange y SecurityCo
 name: modulo-05-lab-03-04-quotas-securitycontext
 
 createdAt: 2026-11-25
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 playgrounds:
   k3s: {}
 ---
@@ -36,7 +36,11 @@ playgrounds:
 - **`Pod: barista-con-limites`:** Pod creado sin `resources` para comprobar la inyección automática del `LimitRange`.
 
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 
 # Paso 1: Crea el Namespace vacío
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/03a-namespace.yaml

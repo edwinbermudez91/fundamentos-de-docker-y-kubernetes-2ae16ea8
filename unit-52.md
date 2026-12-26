@@ -6,7 +6,7 @@ title: "💾 Semana 04 • Lab 3: Secrets (Credenciales Sensibles)"
 name: modulo-04-lab-03-secrets
 
 createdAt: 2026-11-20
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 
 playgrounds:
   k3s: {}
@@ -33,7 +33,11 @@ playgrounds:
 
 ### Paso a paso y Respuesta Esperada
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 kubectl apply -f semana-04-configuracion-almacenamiento/1.ejemplos/03-secret-credenciales.yaml
 kubectl wait --for=condition=available deployment/db-postgres deployment/backend-api deployment/frontend-secret-web --timeout=120s
 

@@ -6,7 +6,7 @@ title: "💾 Semana 04 • Lab 1 y 2: ConfigMaps (Variables y Archivos)"
 name: modulo-04-lab-01-02-configmaps
 
 createdAt: 2026-11-20
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 
 playgrounds:
   k3s: {}
@@ -29,7 +29,11 @@ playgrounds:
 
 ### Lab 1: `ConfigMap` como Variables de Entorno (`envFrom`)
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 kubectl apply -f semana-04-configuracion-almacenamiento/1.ejemplos/01-configmap-variables-entorno.yaml
 kubectl wait --for=condition=ready pod/barista-config-env --timeout=60s
 

@@ -6,7 +6,7 @@ title: "💾 Semana 04 • Conceptos: ConfigMaps, Secrets y Volúmenes (PV/PVC)"
 name: modulo-04-conceptos-almacenamiento
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-20
+updatedAt: 2026-12-25
 
 challenges:
   kubernetes-pod-image-volume: {}
@@ -36,7 +36,10 @@ En KubeCafé, la receta y los precios del menú (`ConfigMap`) no vienen impresos
 
 ## 📦 Paso 0: Clonar / Actualizar el Repositorio
 ```bash
-git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git 2>/dev/null || true
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 git pull origin main
 ```

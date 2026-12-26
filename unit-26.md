@@ -6,7 +6,7 @@ title: "🌱 Semana 01 • Lab 5: Pod de Inferencia de IA Local con Ollama"
 name: modulo-01-lab-05-ia-ollama
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   make-kubernetes-pod-outlive-oom-event: {}
 ---
@@ -125,6 +125,16 @@ spec:
 ## 🚀 2. Despliegue y Pruebas de Inferencia
 
 ### A. Desplegar el Pod de IA en el clúster:
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 kubectl apply -f $PWD/semana-01-arquitectura/1.ejemplos/06-pod-inferencia-ia-ollama.yaml
 

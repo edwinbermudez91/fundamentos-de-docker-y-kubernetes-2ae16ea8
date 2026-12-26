@@ -6,7 +6,7 @@ title: "🌐 Semana 03 • Bonus: Gateway API Inference Extension (CPU) + Chat W
 name: modulo-03-bonus-inference-extension
 
 createdAt: 2026-11-19
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 
 challenges:
   linux-find-port-used-by-service: {}
@@ -40,7 +40,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 
 ### Paso 1: Instala los CRDs locales y despliega Ollama + `InferencePool` + `HTTPRoute`
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 
 # 1. Instalar los CRDs locales (100% offline, sin errores 404):
 kubectl apply -f semana-03-services-gateway/1.ejemplos/09a-crds-inference-extension.yaml

@@ -6,7 +6,7 @@ title: "💾 Semana 04 • Labs 6 y 7: PV + PVC Manual y StorageClass Dinámico"
 name: modulo-04-lab-06-07-pv-pvc-storageclass
 
 createdAt: 2026-11-20
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 
 playgrounds:
   k3s: {}
@@ -29,7 +29,11 @@ playgrounds:
 
 ### Lab 6: `PV` + `PVC` Manual (`Bound`)
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 kubectl apply -f semana-04-configuracion-almacenamiento/1.ejemplos/06-pv-pvc-almacenamiento-persistente.yaml
 kubectl get pv,pvc
 kubectl describe pvc bodega-kubecafe-pvc

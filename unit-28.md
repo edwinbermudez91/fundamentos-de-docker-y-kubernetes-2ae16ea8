@@ -6,7 +6,7 @@ title: "🌱 Semana 01 • Retos: Los 4 Retos Rotos de Pods y Diagnóstico"
 name: modulo-01-retos-rotos
 
 createdAt: 2026-10-23
-updatedAt: 2026-12-19
+updatedAt: 2026-12-25
 challenges:
   kubernetes-pod-with-sleepy-init-sequence: {}
 ---
@@ -65,6 +65,16 @@ En este módulo te enfrentarás a **4 incidentes reales en Kubernetes**. Cada ar
 
 ## 🧪 Comandos para probar los 4 Retos Rotos con Rutas Absolutas
 
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 # Reto 01: Pod con Errores de Imagen y Puerto
 kubectl apply -f $PWD/semana-01-arquitectura/2.reto-roto/01-pod-con-errores.yaml
@@ -91,15 +101,38 @@ kubectl apply -f $PWD/semana-01-arquitectura/2.reto-roto/04-pod-yaml-molesto.yam
 
 ---
 
-## 🏆 ¿Cómo solucionar los retos y ganar +40 XP en el Ranking?
+### Entrega en GitHub (+40 XP)
 
-1. Crea tu solución copiando cada archivo corregido dentro de tu carpeta personal:  
-   `aportes-comunidad/soluciones-retos/<tu-usuario>/semana-01/`:
-   * `01-pod-con-errores.yaml` (+10 XP)
-   * `02-pod-crashloop.yaml` (+10 XP)
-   * `03-pod-pendiente-infinito.yaml` (+10 XP)
-   * `04-pod-yaml-molesto.yaml` (+10 XP)
-2. Cada archivo resuelto que pase la validación estricta de contenido sumará **+10 XP** inmediatamente.
-3. Al completar los 4 retos de la Semana 01, valida localmente con `./scripts/verificar-reto.sh TU-USUARIO semana-01` — ¡tu semana contará como **100% Completada** para ascender a **🧭 Timonel** o **⚓ Capitán K8s**!
-4. Abre tu **Pull Request** y nuestro bot actualizará la tabla de posiciones en [`ASISTENTES.md`](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/ASISTENTES.md).
+**1. Prepara tu rama.** Crea un [fork](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/fork) si aún no lo tienes. En una terminal con Git, sustituye `TU-USUARIO` por tu nombre de GitHub. Usa una carpeta distinta de la copia de práctica.
 
+```bash
+usuario=TU-USUARIO
+if [ ! -d "$HOME/kubecafe-entregas/.git" ]; then
+  git clone "https://github.com/$usuario/Fundamentos-Kubernetes.git" "$HOME/kubecafe-entregas"
+fi
+cd "$HOME/kubecafe-entregas" && git remote -v
+```
+
+Comprueba que `origin` apunta a tu cuenta. Si ya tienes una entrega en curso, vuelve a su rama con `git switch "$usuario/semana-01"` y pasa al paso 3. Para empezar una nueva, [sincroniza tu fork](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/como-sincronizar-tu-fork.md) y ejecuta lo siguiente con el árbol de trabajo limpio.
+
+```bash
+git switch main && git pull --ff-only origin main && git switch -c "$usuario/semana-01"
+```
+
+**2. Copia los retos.** Conserva los nombres originales y edita solo las copias de tu carpeta personal.
+
+```bash
+destino="aportes-comunidad/soluciones-retos/$usuario/semana-01"
+mkdir -p "$destino"
+cp -n semana-01-arquitectura/2.reto-roto/*.yaml "$destino/"
+ls "$destino"
+```
+
+**3. Corrige y valida.** Debes tener **4 archivos YAML**. Reproduce el fallo, corrige la copia y comprueba el resultado. Repite la validación después de cada cambio.
+
+```bash
+./scripts/verificar-reto.sh "$usuario" semana-01
+git status --short
+```
+
+**4. Envía la solución.** Cuando pase la validación, revisa que solo incluyas tus soluciones. Sigue la [guía de entrega](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/CONTRIBUTING.md) para hacer el commit, subir la rama y abrir el Pull Request hacia `main` del repositorio original. Comprueba en GitHub que las validaciones estén en verde.

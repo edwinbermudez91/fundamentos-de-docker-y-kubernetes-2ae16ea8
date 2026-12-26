@@ -6,7 +6,7 @@ title: "🐳 Semana 00 • Lab 5: Registro Harbor, Cuentas Robot y Políticas"
 name: modulo-00-lab-05-harbor
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   docker-tag-and-push-container-images: {}
 ---
@@ -96,6 +96,16 @@ networks:
 ```
 
 Para levantar el entorno:
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 docker compose -f $PWD/semana-00-fundamentos-docker/1.ejemplos/05-registro-imagenes-harbor/docker-compose.yml up -d
 ```

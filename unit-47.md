@@ -6,7 +6,7 @@ title: "🌐 Semana 03 • Lab 7: Service LoadBalancer con Cilium (IPPool + L2)"
 name: modulo-03-lab-07-cilium-loadbalancer
 
 createdAt: 2026-11-17
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 
 challenges:
   networking-reach-endpoint-through-another-interface: {}
@@ -49,8 +49,11 @@ cilium status --wait
 
 ### Paso 2: Aplica primero la configuración de Cilium (`10a`) y luego la App (`10b`)
 ```bash
-git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git 2>/dev/null || true
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 kubectl apply -f semana-03-services-gateway/1.ejemplos/10a-cilium-ippool-l2.yaml
 kubectl apply -f semana-03-services-gateway/1.ejemplos/10b-service-loadbalancer-app.yaml
 kubectl get ciliumloadbalancerippool,ciliuml2announcementpolicy

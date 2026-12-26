@@ -6,7 +6,7 @@ title: "🌱 Semana 01 • Lab 0: Preparación del Clúster (Kind + Headlamp)"
 name: modulo-01-prepara-tu-laboratorio
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   docker-networking-connect-local-registry-to-kind-cluster: {}
 ---
@@ -132,8 +132,11 @@ curl -fsSL https://raw.githubusercontent.com/edwinbermudez91/Fundamentos-Kuberne
 
 **Opción B — Desde el repositorio ya clonado:**
 ```bash
-git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git 2>/dev/null || true
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 bash semana-01-arquitectura/0.prepara-tu-laboratorio/setup-lab.sh
 ```
 
@@ -187,9 +190,11 @@ kubectl get nodes
 ### 🚀 Clonar el Repositorio para Clústeres Avanzados:
 Para utilizar los archivos de configuración multi-nodo o Ingress con rutas `$PWD`, asegúrate de clonar el repositorio oficial y situarte en su raíz:
 ```bash
-# Clonar y entrar a la raíz
-git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 ```
 
 ### Crear clúster avanzado con recetas YAML de `0.prepara-tu-laboratorio/`:

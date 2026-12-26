@@ -6,7 +6,7 @@ title: "⚓ Semana 06 • Conceptos: Empaquetado y Despliegues con Helm"
 name: modulo-06-conceptos-helm
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 playgrounds:
   k3s: {}
 ---
@@ -35,7 +35,10 @@ playgrounds:
 
 ## 🚀 Paso 0: Clonar o Actualizar el Repositorio
 ```bash
-git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git 2>/dev/null || true
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 git pull origin main
 ```

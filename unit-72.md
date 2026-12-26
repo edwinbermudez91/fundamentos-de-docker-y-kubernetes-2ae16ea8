@@ -6,7 +6,7 @@ title: "⚓ Semana 06 • Labs 3, 4 y 5: Lint, Dev/Prod, Upgrade/Rollback y Test
 name: modulo-06-lab-03-04-05-ciclo-helm
 
 createdAt: 2026-11-25
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 playgrounds:
   k3s: {}
 challenges:
@@ -38,7 +38,11 @@ challenges:
 
 ## 🔍 Lab 3: `helm lint`, `helm template` y Despliegue por Entornos (`dev` vs `prod`)
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 
 # 1. Validar sintaxis del Chart antes de instalar
 helm lint semana-06-helm/1.ejemplos/kubecafe-chart

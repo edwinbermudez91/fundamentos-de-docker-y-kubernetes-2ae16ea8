@@ -6,7 +6,7 @@ title: "⚓ Semana 06 • Labs 1 y 2: Repositorios Públicos y kubecafe-chart"
 name: modulo-06-lab-01-02-charts-anatomia
 
 createdAt: 2026-11-25
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 playgrounds:
   k3s: {}
 ---
@@ -41,7 +41,11 @@ helm install demo-nginx bitnami/nginx --dry-run --debug | head -n 40
 
 ## 🏗️ Lab 2: Anatomía de `kubecafe-chart/` y `helm create`
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 ls -R semana-06-helm/1.ejemplos/kubecafe-chart
 # (Opcional) Crear un esqueleto de práctica en /tmp:
 helm create /tmp/mi-primer-chart

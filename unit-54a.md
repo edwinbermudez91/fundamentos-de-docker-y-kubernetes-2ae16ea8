@@ -6,7 +6,7 @@ title: "💾 Semana 04 • Lab 8: StatefulSet (MySQL) + Headless Service + App"
 name: modulo-04-lab-08-statefulset-mysql-headless
 
 createdAt: 2026-11-25
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 
 playgrounds:
   k3s: {}
@@ -47,7 +47,11 @@ En un `Deployment`, los Pods tienen nombres aleatorios y comparten un mismo disc
 > *(Requisito: asegúrate de tener un `StorageClass` por defecto con `kubectl get sc`. Si no hay ninguno, instálalo como en el Lab 7 con `local-path-provisioner` + `kubectl patch storageclass local-path ...`).*
 
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 kubectl apply -f semana-04-configuracion-almacenamiento/1.ejemplos/08-statefulset-mysql-headless-app.yaml
 kubectl rollout status statefulset/mysql --timeout=120s
 kubectl wait --for=condition=available deployment/kubecafe-mysql-backend deployment/kubecafe-mysql-frontend --timeout=120s

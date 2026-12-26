@@ -6,7 +6,7 @@ title: "🛡️ Semana 05 • Labs 5 y 6: RBAC y NetworkPolicy"
 name: modulo-05-lab-05-06-rbac-networkpolicy
 
 createdAt: 2026-11-25
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 playgrounds:
   k3s: {}
 challenges:
@@ -44,7 +44,11 @@ challenges:
 - **`RoleBinding: asignar-lector-pods`:** conecta al sujeto (`ServiceAccount: barista-readonly`) con `Role: lector-pods-role`.
 
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 
 # Paso 1: Crea el ServiceAccount (identidad sin permisos aún -> responde "no")
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/05a-serviceaccount.yaml

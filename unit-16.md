@@ -6,7 +6,7 @@ title: "🐳 Semana 00 • Lab 6: IA Local en Docker con Ollama (Asistente DevOp
 name: modulo-00-lab-06-ollama-ia
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   docker-101-container-run-env-vars: {}
 ---
@@ -43,6 +43,16 @@ Aprende a ejecutar un **Modelo de Lenguaje (LLM)** dentro de un contenedor Docke
 ![Arquitectura de IA Local con Ollama](__static__/lab06-arquitectura-ollama.svg)
 
 ### 1. Crear el Volumen y Levantar Ollama con Límites de Recursos
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 # 1. Crear volumen para persistir los modelos descargados
 docker volume create ollama

@@ -6,7 +6,7 @@ title: "🌐 Semana 03 • Lab 3: Descubrimiento DNS con CoreDNS (FQDNs)"
 name: modulo-03-lab-03-coredns
 
 createdAt: 2026-11-17
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   linux-resolve-hostnames-with-hosts-file-and-dns: {}
 ---
@@ -31,8 +31,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 
 ## 📦 Paso 0: Asegúrate de estar en la raíz del repositorio
 ```bash
-git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git 2>/dev/null || true
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 ```
 
 ## 🚀 Paso 1: Despliega el Pod cliente en otro Namespace (`kubecafe-salon`)

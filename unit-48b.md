@@ -6,7 +6,7 @@ title: "🌐 Semana 03 • Lab 10: AI Gateway Multi-Modelo con Ollama"
 name: modulo-03-lab-10-ai-gateway-ollama
 
 createdAt: 2026-11-19
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 
 challenges:
   linux-call-http-api-with-curl-create-update-delete: {}
@@ -35,7 +35,11 @@ En este laboratorio montas un **AI Gateway** en Kubernetes: un único punto de e
 
 ### Paso 1: Aplica el Frontend, los 2 Modelos y el `HTTPRoute`
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 kubectl apply -f semana-03-services-gateway/1.ejemplos/08-gateway-ia-ollama-modelos.yaml
 kubectl get svc ia-frontend-svc ollama-llama-svc ollama-gemma-svc
 kubectl get httproute kubecafe-ia-route

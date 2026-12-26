@@ -6,7 +6,7 @@ title: "🛡️ Semana 05 • Labs 1 y 2: Sondas de Salud y OOMKilled"
 name: modulo-05-lab-01-02-probes-oom
 
 createdAt: 2026-11-25
-updatedAt: 2026-11-25
+updatedAt: 2026-12-25
 playgrounds:
   k3s: {}
 ---
@@ -87,7 +87,11 @@ echo "📊 Grafana: http://$NODE_IP:30300  (usuario: admin | pass: prom-operator
 - **`cafetera-probes-svc` (`ClusterIP`):** el `Service` que balancea tráfico hacia los Pods `app=cafetera-probes` que estén `Ready`.
 
 ```bash
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 # Paso 1: Despliega la cafetera y compara la IP del Pod (-o wide) con el EndpointSlice
 kubectl apply -f semana-05-operacion-seguridad/1.ejemplos/01-probes-salud-startup-liveness-readiness.yaml
 kubectl wait --for=condition=ready pod -l app=cafetera-probes --timeout=90s

@@ -6,7 +6,7 @@ title: "🌱 Semana 01 • Lab 4: InitContainers y Sondas de Salud (Liveness/Rea
 name: modulo-01-lab-04-init-healthchecks
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   kubernetes-pod-with-faulty-init-sequence: {}
 ---
@@ -110,6 +110,16 @@ spec:
 ```
 
 ### Probar el `initContainer`:
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 # 1. Aplicar el manifiesto y vigilar la transición en tiempo real:
 kubectl apply -f $PWD/semana-01-arquitectura/1.ejemplos/04-pod-con-init-container.yaml && kubectl get pod pod-con-init-container -w

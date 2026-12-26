@@ -6,7 +6,7 @@ title: "🌱 Semana 01 • Lab 6: Observabilidad Sencilla (Prometheus + Logs JSO
 name: modulo-01-lab-06-observabilidad
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   copy-files-to-from-kubernetes-pod: {}
 ---
@@ -79,6 +79,16 @@ El archivo de este laboratorio se encuentra en:
 ## 🛠️ Paso 1: Activar `Metrics Server` en Kind en 10 Segundos
 
 Para poder usar `kubectl top nodes` y `kubectl top pods`, aplica estos dos comandos:
+
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
 
 ```bash
 # 1. Instalar componentes de Metrics Server:

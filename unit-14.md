@@ -6,7 +6,7 @@ title: "🐳 Semana 00 • Lab 4: Almacenamiento y Volúmenes (Datos Persistente
 name: modulo-00-lab-04-volumenes
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   docker-named-vs-anonymous-volumes: {}
 ---
@@ -45,6 +45,16 @@ Un carrito de tintos se puede dañar o cambiar, pero la **libreta de cuentas** (
 En este laboratorio utilizamos la aplicación de ventas **`app-ventas:v1.0`** ubicada en `📂 $PWD/semana-00-fundamentos-docker/1.ejemplos/04-almacenamiento-y-volumenes/`, la cual persiste registros en `/app/datos/ventas.json`.
 
 ### 🔨 Paso Previo: Construir la imagen con ruta absoluta
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 docker build -t app-ventas:v1.0 $PWD/semana-00-fundamentos-docker/1.ejemplos/04-almacenamiento-y-volumenes
 ```

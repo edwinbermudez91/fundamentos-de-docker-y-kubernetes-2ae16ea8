@@ -6,7 +6,7 @@ title: "🔄 Semana 02 • Retos: Los 4 Retos Rotos de Deployments (+40 XP)"
 name: modulo-02-retos-rotos
 
 createdAt: 2026-11-15
-updatedAt: 2026-12-19
+updatedAt: 2026-12-25
 challenges:
   kubernetes-pull-private-image: {}
 ---
@@ -55,6 +55,16 @@ En este módulo te enfrentarás a **4 incidentes reales de Deployments en Kubern
 
 ## 🧪 Comandos para probar y diagnosticar los 4 Retos Rotos
 
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 # Reto 01: Selector Roto
 kubectl apply -f $PWD/semana-02-deployments/2.reto-roto/01-deployment-selector-roto.yaml
@@ -62,7 +72,7 @@ kubectl apply -f $PWD/semana-02-deployments/2.reto-roto/01-deployment-selector-r
 # Reto 02: Imagen Caída / ImagePullBackOff
 kubectl apply -f $PWD/semana-02-deployments/2.reto-roto/02-deployment-imagen-caida-rollback.yaml
 kubectl get deployments,replicasets,pods
-kubectl describe deployment <nombre-del-deployment>
+kubectl describe deployment reto-02-imagen
 
 # Reto 03: Estrategia Inválida
 kubectl apply -f $PWD/semana-02-deployments/2.reto-roto/03-deployment-estrategia-invalida.yaml
@@ -79,19 +89,38 @@ kubectl apply -f $PWD/semana-02-deployments/2.reto-roto/04-deployment-yaml-ident
 
 ---
 
-## 🏆 ¿Cómo entregar tus soluciones y ganar +40 XP?
+### Entrega en GitHub (+40 XP)
 
-1. **Copia los 4 archivos a tu carpeta personal** dentro de tu fork del repositorio:
-   ```bash
-   mkdir -p aportes-comunidad/soluciones-retos/TU-USUARIO/semana-02
-   cp -n semana-02-deployments/2.reto-roto/*.yaml aportes-comunidad/soluciones-retos/TU-USUARIO/semana-02/
-   ```
-2. **Corrige cada archivo** dentro de `aportes-comunidad/soluciones-retos/TU-USUARIO/semana-02/` manteniendo los nombres exactos y agregando comentarios `#` explicando cuál era el error y cómo lo solucionaste.
-3. **Valida que todos apliquen limpio** en tu clúster local antes de subirlos:
-   ```bash
-   kubectl apply -f aportes-comunidad/soluciones-retos/TU-USUARIO/semana-02/
-   kubectl get deployments
-   ./scripts/verificar-reto.sh TU-USUARIO semana-02
-   ```
-4. **Envía tu Pull Request** a la rama `main` de [Fundamentos-Kubernetes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes).  
-   Al aprobarse, el sistema evaluará tus manifiestos, sumará **+40 XP** en [`ASISTENTES.md`](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/ASISTENTES.md) y actualizará automáticamente tu **Portafolio Profesional** y tu **Tarjeta PNG para LinkedIn**.
+**1. Prepara tu rama.** Crea un [fork](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/fork) si aún no lo tienes. En una terminal con Git, sustituye `TU-USUARIO` por tu nombre de GitHub. Usa una carpeta distinta de la copia de práctica.
+
+```bash
+usuario=TU-USUARIO
+if [ ! -d "$HOME/kubecafe-entregas/.git" ]; then
+  git clone "https://github.com/$usuario/Fundamentos-Kubernetes.git" "$HOME/kubecafe-entregas"
+fi
+cd "$HOME/kubecafe-entregas" && git remote -v
+```
+
+Comprueba que `origin` apunta a tu cuenta. Si ya tienes una entrega en curso, vuelve a su rama con `git switch "$usuario/semana-02"` y pasa al paso 3. Para empezar una nueva, [sincroniza tu fork](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/como-sincronizar-tu-fork.md) y ejecuta lo siguiente con el árbol de trabajo limpio.
+
+```bash
+git switch main && git pull --ff-only origin main && git switch -c "$usuario/semana-02"
+```
+
+**2. Copia los retos.** Conserva los nombres originales y edita solo las copias de tu carpeta personal.
+
+```bash
+destino="aportes-comunidad/soluciones-retos/$usuario/semana-02"
+mkdir -p "$destino"
+cp -n semana-02-deployments/2.reto-roto/*.yaml "$destino/"
+ls "$destino"
+```
+
+**3. Corrige y valida.** Debes tener **4 archivos YAML**. Reproduce el fallo, corrige la copia y comprueba el resultado. Repite la validación después de cada cambio.
+
+```bash
+./scripts/verificar-reto.sh "$usuario" semana-02
+git status --short
+```
+
+**4. Envía la solución.** Cuando pase la validación, revisa que solo incluyas tus soluciones. Sigue la [guía de entrega](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/CONTRIBUTING.md) para hacer el commit, subir la rama y abrir el Pull Request hacia `main` del repositorio original. Comprueba en GitHub que las validaciones estén en verde.

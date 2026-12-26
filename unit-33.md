@@ -6,7 +6,7 @@ title: "🔄 Semana 02 • Lab 3: Estrategia Recreate y Estándar de Producción
 name: modulo-02-lab-03-recreate-produccion
 
 createdAt: 2026-11-15
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   edit-file-in-running-non-root-kubernetes-pod: {}
 ---
@@ -82,6 +82,16 @@ spec:
 ```
 
 ### Pruébalo en vivo:
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 kubectl apply -f $PWD/semana-02-deployments/1.ejemplos/03-estrategia-recreate.yaml
 kubectl get pods -l app=batch-procesador

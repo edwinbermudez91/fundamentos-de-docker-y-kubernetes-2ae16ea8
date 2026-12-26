@@ -6,7 +6,7 @@ title: "🔄 Semana 02 • Conceptos: Deployments, ReplicaSets y Autorreparació
 name: modulo-02-deployments-replicas
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 tutorials:
   kubernetes-vs-virtual-machines: {}
 ---
@@ -76,11 +76,11 @@ En la [Semana 01](./unit-20.md) aprendiste qué es un **Pod**: es el barista ind
 Para ejecutar las prácticas de este módulo con total seguridad, evitar errores de contexto (*context not found*) o rutas relativas incorrectas, **clona el repositorio oficial** en tu terminal y sitúate en la raíz del proyecto:
 
 ```bash
-# 1. Clonar el repositorio oficial del workshop
-git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git
-
-# 2. Entrar a la raíz del repositorio
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 ```
 
 > [!IMPORTANT]

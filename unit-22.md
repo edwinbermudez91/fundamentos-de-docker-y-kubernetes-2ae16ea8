@@ -6,7 +6,7 @@ title: "🌱 Semana 01 • Lab 1: Mi Primer Pod en YAML y Port-Forward"
 name: modulo-01-lab-01-pod-basico
 
 createdAt: 2026-10-23
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 challenges:
   kubernetes-what-port-this-pod-listens-on: {}
 ---
@@ -77,6 +77,16 @@ spec:
 ## 🚀 2. Despliegue e Interacción Paso a Paso
 
 ### A. Aplicar el manifiesto en el clúster:
+**Antes de ejecutar los ejemplos**, abre la copia de práctica en esta terminal.
+
+```bash
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
+```
+
 ```bash
 kubectl apply -f $PWD/semana-01-arquitectura/1.ejemplos/01-mi-primer-pod.yaml
 ```

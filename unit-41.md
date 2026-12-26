@@ -6,7 +6,7 @@ title: "🌐 Semana 03 • Lab 1: Service ClusterIP Interno y EndpointSlices"
 name: modulo-03-lab-01-service-clusterip
 
 createdAt: 2026-11-17
-updatedAt: 2026-11-19
+updatedAt: 2026-12-25
 playgrounds:
   k3s: {}
 ---
@@ -31,11 +31,11 @@ Completa este reto oficial en iximiuz Labs para validar tus conocimientos y marc
 
 ## 📦 Paso 0: Prepara el repositorio
 ```bash
-# 1. Clonar el repositorio oficial del workshop
-git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git
-
-# 2. Entrar a la raíz del repositorio
-cd Fundamentos-Kubernetes
+# Abre la copia de práctica o descárgala si es tu primera sesión
+if [ ! -d "$HOME/Fundamentos-Kubernetes/.git" ]; then
+  git clone https://github.com/edwinbermudez91/Fundamentos-Kubernetes.git "$HOME/Fundamentos-Kubernetes"
+fi
+cd "$HOME/Fundamentos-Kubernetes" && ls -d semana-00-*
 ```
 
 ## 🚀 Paso 1: Despliega la cocina y su Service interno
